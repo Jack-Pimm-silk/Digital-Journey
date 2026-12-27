@@ -1,0 +1,2868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FAF7F0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Bullet Journal" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="description" content="A calm, minimalist Digital Bullet Journal, yearly tracker, and wellbeing companion." />
+  <title>Digital Bullet Journal — A Year in Squares</title>
+
+  <!-- Static PNG Fallback & Explicit iOS Home Screen Icon Links (Replaced synchronously with crisp 512px/180px PNGs in head script) -->
+  <link id="apple-icon-180" rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP89+/ffwAI+wO4266+9wAAAABJRU5ErkJggg==" />
+  <link id="apple-icon-167" rel="apple-touch-icon" sizes="167x167" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP89+/ffwAI+wO4266+9wAAAABJRU5ErkJggg==" />
+  <link id="apple-icon-152" rel="apple-touch-icon" sizes="152x152" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP89+/ffwAI+wO4266+9wAAAABJRU5ErkJggg==" />
+  <link id="apple-icon-default" rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP89+/ffwAI+wO4266+9wAAAABJRU5ErkJggg==" />
+  <link id="favicon-png-192" rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP89+/ffwAI+wO4266+9wAAAABJRU5ErkJggg==" />
+
+  <!-- Synchronous Head Icon Generator: Renders high-res raster PNGs before iOS Safari parses Home Screen metadata -->
+  <script>
+    (function generateBotanicalPngIcons() {
+      function renderIconPng(size) {
+        var canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        var ctx = canvas.getContext('2d');
+        if (!ctx) return '';
+
+        var s = size / 512;
+
+        // Warm cream paper background (full bleed for iOS rounded mask)
+        ctx.fillStyle = '#FBF8F1';
+        ctx.fillRect(0, 0, size, size);
+
+        // Subtle inner paper frame
+        ctx.strokeStyle = '#E6DFD3';
+        ctx.lineWidth = 6 * s;
+        ctx.strokeRect(24 * s, 24 * s, 464 * s, 464 * s);
+
+        // Forest green botanical crest circle
+        ctx.beginPath();
+        ctx.arc(256 * s, 224 * s, 128 * s, 0, Math.PI * 2);
+        ctx.fillStyle = '#233D2E';
+        ctx.fill();
+
+        // Delicate sage outer halo ring
+        ctx.beginPath();
+        ctx.arc(256 * s, 224 * s, 142 * s, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(91, 122, 103, 0.35)';
+        ctx.lineWidth = 3 * s;
+        ctx.stroke();
+
+        // Botanical Year Tree / Sprig inside crest
+        ctx.strokeStyle = '#FBF8F1';
+        ctx.lineCap = 'round';
+        ctx.lineWidth = 7 * s;
+        ctx.beginPath();
+        ctx.moveTo(256 * s, 304 * s);
+        ctx.lineTo(256 * s, 144 * s);
+        ctx.stroke();
+
+        // Golden-sage botanical leaves along central stem
+        var leaves = [
+          { y: 266, dx: -44, dy: -28, color: '#D9C282' },
+          { y: 266, dx: 44, dy: -28, color: '#D9C282' },
+          { y: 224, dx: -52, dy: -32, color: '#9AB8A5' },
+          { y: 224, dx: 52, dy: -32, color: '#9AB8A5' },
+          { y: 184, dx: -38, dy: -26, color: '#FBF8F1' },
+          { y: 184, dx: 38, dy: -26, color: '#FBF8F1' }
+        ];
+
+        leaves.forEach(function(leaf) {
+          ctx.beginPath();
+          ctx.moveTo(256 * s, leaf.y * s);
+          ctx.quadraticCurveTo(
+            (256 + leaf.dx * 0.65) * s,
+            (leaf.y + leaf.dy * 1.15) * s,
+            (256 + leaf.dx) * s,
+            (leaf.y + leaf.dy) * s
+          );
+          ctx.quadraticCurveTo(
+            (256 + leaf.dx * 0.35) * s,
+            (leaf.y - 2) * s,
+            256 * s,
+            leaf.y * s
+          );
+          ctx.fillStyle = leaf.color;
+          ctx.fill();
+        });
+
+        // Top bud leaf
+        ctx.beginPath();
+        ctx.moveTo(256 * s, 144 * s);
+        ctx.quadraticCurveTo(240 * s, 122 * s, 256 * s, 108 * s);
+        ctx.quadraticCurveTo(272 * s, 122 * s, 256 * s, 144 * s);
+        ctx.fillStyle = '#D9C282';
+        ctx.fill();
+
+        // Refined current/active year serif monogram below crest
+        var displayYr = String(Math.max(2027, new Date().getFullYear())) + '.';
+        ctx.fillStyle = '#233D2E';
+        ctx.font = '600 ' + Math.round(54 * s) + 'px Georgia, "Times New Roman", serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(displayYr, 256 * s, 424 * s);
+
+        return canvas.toDataURL('image/png');
+      }
+
+      try {
+        var png180 = renderIconPng(180);
+        var png192 = renderIconPng(192);
+        var png512 = renderIconPng(512);
+
+        window.__BOTANICAL_ICONS__ = {
+          png180: png180,
+          png192: png192,
+          png512: png512
+        };
+
+        var ids180 = ['apple-icon-180', 'apple-icon-167', 'apple-icon-152', 'apple-icon-default'];
+        ids180.forEach(function(id) {
+          var el = document.getElementById(id);
+          if (el && png180) el.setAttribute('href', png180);
+        });
+
+        var fav = document.getElementById('favicon-png-192');
+        if (fav && png192) fav.setAttribute('href', png192);
+      } catch (e) {
+        console.warn('Head PNG icon generation error:', e);
+      }
+    })();
+  </script>
+
+  <!-- Google Fonts: Editorial Serif + Clean Humanist Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF7F0',
+            card: '#FDFBF7',
+            sand: '#EFECE4',
+            divider: '#E6DFD3',
+            forest: '#1F3A2E',
+            sage: '#5C7A67',
+            ink: '#242825',
+            muted: '#6E746F'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-paper: #FAF7F0;
+      --bg-card: #FDFBF7;
+      --border-warm: #E6DFD3;
+      --text-forest: #1F3A2E;
+      --accent-sage: #5C7A67;
+      --text-ink: #242825;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+    }
+
+    input, textarea, select {
+      -webkit-touch-callout: default;
+      -webkit-user-select: text;
+      user-select: text;
+      /* Prevent iOS Safari automatic zoom when focusing form fields (< 16px triggers zoom) */
+      font-size: 16px !important;
+    }
+
+    html {
+      height: -webkit-fill-available;
+      overscroll-behavior-y: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      min-height: -webkit-fill-available;
+      background-color: #FAF7F0;
+      color: var(--text-ink);
+      font-family: -apple-system, BlinkMacSystemFont, 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    /* App frame for desktop & full-bleed iPhone / Dynamic Island safe areas */
+    .app-shell {
+      max-width: 480px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0 auto;
+      position: relative;
+      padding-top: calc(var(--safe-top) + 10px);
+      padding-bottom: calc(var(--safe-bottom) + 88px);
+      padding-left: var(--safe-left);
+      padding-right: var(--safe-right);
+      box-shadow: 0 0 40px rgba(31, 58, 46, 0.08);
+    }
+
+    @media (min-width: 481px) {
+      body {
+        background-color: #EFECE4;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        background-color: var(--bg-paper);
+      }
+      .app-shell {
+        max-width: 100%;
+        box-shadow: none;
+      }
+    }
+
+    /* Native iOS-style translucent frosted status bar protector for Dynamic Island */
+    .ios-status-shield {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--safe-top);
+      background: rgba(250, 247, 240, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      z-index: 35;
+      pointer-events: none;
+    }
+
+    .bottom-nav {
+      max-width: 480px;
+      margin: 0 auto;
+      padding-bottom: max(var(--safe-bottom), 8px);
+      background: rgba(253, 251, 247, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 0.5px solid var(--border-warm);
+    }
+
+    @media (max-width: 480px) {
+      .bottom-nav {
+        max-width: 100%;
+      }
+    }
+
+    /* Native iOS Date & Time input polish */
+    input[type="date"], input[type="time"] {
+      -webkit-appearance: none;
+      appearance: none;
+      min-height: 44px;
+    }
+
+    body.large-text {
+      font-size: 17px;
+    }
+
+    /* Subtle physical paper texture */
+    .paper-surface {
+      background-color: var(--bg-paper);
+      background-image:
+        radial-gradient(rgba(36, 40, 37, 0.03) 1px, transparent 0),
+        radial-gradient(rgba(92, 122, 103, 0.025) 1px, transparent 0);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+
+    .journal-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      border-radius: 16px;
+      box-shadow: 0 2px 10px rgba(31, 58, 46, 0.03);
+    }
+
+    .ruled-textarea {
+      background-color: var(--bg-card);
+      background-image: linear-gradient(to bottom, transparent 31px, var(--border-warm) 32px);
+      background-size: 100% 32px;
+      line-height: 32px;
+      padding-top: 4px;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* App frame for desktop & full-bleed mobile */
+    .app-shell {
+      max-width: 480px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      position: relative;
+      padding-top: calc(var(--safe-top) + 8px);
+      padding-bottom: calc(var(--safe-bottom) + 84px);
+      box-shadow: 0 0 40px rgba(31, 58, 46, 0.08);
+    }
+
+    @media (max-width: 480px) {
+      body {
+        background-color: var(--bg-paper);
+      }
+      .app-shell {
+        box-shadow: none;
+      }
+    }
+
+    .bottom-nav {
+      max-width: 480px;
+      margin: 0 auto;
+      padding-bottom: calc(var(--safe-bottom) + 6px);
+      background: rgba(253, 251, 247, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-warm);
+    }
+
+    .square-cell {
+      transition: transform 0.15s ease, background-color 0.25s ease;
+    }
+    .square-cell:active {
+      transform: scale(0.9);
+    }
+
+    @keyframes gentleFadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade {
+      animation: gentleFadeIn 0.25s ease-out forwards;
+    }
+
+    @keyframes fairyTwinkle {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+    .twinkle-1 { animation: fairyTwinkle 3.2s ease-in-out infinite; }
+    .twinkle-2 { animation: fairyTwinkle 4.1s ease-in-out infinite 1.1s; }
+    .twinkle-3 { animation: fairyTwinkle 3.7s ease-in-out infinite 2.2s; }
+
+    @media print {
+      body { background: #fff !important; }
+      .no-print { display: none !important; }
+      .app-shell { max-width: 100% !important; box-shadow: none !important; padding: 0 !important; }
+    }
+  </style>
+</head>
+<body class="paper-surface">
+
+  <!-- iOS Dynamic Island / Notch Translucent Status Bar Shield -->
+  <div class="ios-status-shield" aria-hidden="true"></div>
+
+  <!-- Optional 4-Digit Privacy Passcode Lock Overlay -->
+  <div id="pin-lock-overlay" class="hidden fixed inset-0 z-50 paper-surface flex flex-col items-center justify-center p-6" style="padding-top: var(--safe-top); padding-bottom: var(--safe-bottom);">
+    <div class="w-full max-w-xs text-center">
+      <h2 id="pin-lock-title" class="font-serif text-2xl font-semibold text-forest mb-1">Journal Locked</h2>
+      <p id="pin-lock-subtitle" class="text-xs text-muted mb-6">Enter your 4-digit passcode</p>
+      <div id="pin-dots" class="flex justify-center gap-4 mb-6">
+        <span class="w-3.5 h-3.5 rounded-full border border-sage bg-transparent"></span>
+        <span class="w-3.5 h-3.5 rounded-full border border-sage bg-transparent"></span>
+        <span class="w-3.5 h-3.5 rounded-full border border-sage bg-transparent"></span>
+        <span class="w-3.5 h-3.5 rounded-full border border-sage bg-transparent"></span>
+      </div>
+      <p id="pin-error" class="text-xs text-amber-800 h-4 mb-4"></p>
+      <div class="grid grid-cols-3 gap-3 max-w-[240px] mx-auto">
+        <button type="button" data-pin="1" class="pin-key h-14 rounded-2xl journal-card font-medium text-lg text-forest active:bg-sand">1</button>
+        <button type="button" data-pin="2" class="pin-key h-14 rounded-2xl journal-card font-medium text-lg text-forest active:bg-sand">2</button>
+        <button type="button" data-pin="3" class="pin-key h-14 rounded-2xl journal-card font-medium text-lg text-forest active:bg-sand">3</button>
+        <button type="button" data-pin="4" class="pin-key h-14 rounded-2xl journal-card font-medium text-lg text-forest active:bg-sand">4</button>
+        <button type="button" data-pin="5" class="pin-key h-14 rounded-2xl journal-card font-medium text-lg text-forest active:bg-sand">5</button>
+        <button type="button" data-pin="6" class="pin-key h-14 rounded-2xl journal-card font-medium text-lg text-forest active:bg-sand">6</button>
+        <button type="button" data-pin="7" class="pin-key h-14 rounded-2xl journal-card font-medium text-lg text-forest active:bg-sand">7</button>
+        <button type="button" data-pin="8" class="pin-key h-14 rounded-2xl journal-card font-medium text-lg text-forest active:bg-sand">8</button>
+        <button type="button" data-pin="9" class="pin-key h-14 rounded-2xl journal-card font-medium text-lg text-forest active:bg-sand">9</button>
+        <div></div>
+        <button type="button" data-pin="0" class="pin-key h-14 rounded-2xl journal-card font-medium text-lg text-forest active:bg-sand">0</button>
+        <button type="button" id="pin-del" class="h-14 rounded-2xl journal-card text-sm text-muted active:bg-sand">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Application Shell -->
+  <div id="app" class="app-shell paper-surface">
+    <!-- Toast Notification Banner (positioned below Dynamic Island) -->
+    <div id="toast" style="top: calc(var(--safe-top) + 12px);" class="pointer-events-none fixed left-1/2 -translate-x-1/2 z-50 opacity-0 transition-opacity duration-200">
+      <div id="toast-inner" class="bg-forest text-paper text-xs font-medium px-4 py-2.5 rounded-full shadow-md whitespace-nowrap">
+        Saved to your journal
+      </div>
+    </div>
+
+    <!-- iPhone Safari Install Prompt Banner (Shown only in iOS Safari when not yet added to Home Screen) -->
+    <div id="ios-install-banner" class="hidden mx-4 mb-3 p-3.5 rounded-2xl journal-card border-sage/40 flex items-start justify-between gap-3 no-print">
+      <div class="flex items-start gap-3">
+        <img id="ios-banner-icon" src="" alt="" class="w-10 h-10 rounded-[10px] border border-black/10 shrink-0 mt-0.5" />
+        <div class="text-xs leading-relaxed">
+          <p class="font-semibold text-forest">Install on your iPhone</p>
+          <p class="text-muted mt-0.5">
+            Tap <span class="inline-flex items-center px-1.5 py-0.5 rounded bg-sand text-forest font-medium">Share</span> below, then choose <strong class="text-ink">Add to Home Screen</strong> for full-screen offline use.
+          </p>
+        </div>
+      </div>
+      <button type="button" id="dismiss-ios-banner" class="p-1.5 text-muted hover:text-forest" aria-label="Dismiss install tip">✕</button>
+    </div>
+
+    <!-- Main Dynamic View Container -->
+    <main id="main-content" class="px-4 pt-1 pb-6"></main>
+
+    <!-- Day Quick Preview Bottom Sheet (iOS Sheet Style with Home Indicator padding) -->
+    <div id="day-preview-backdrop" class="hidden fixed inset-0 z-40 bg-ink/25 backdrop-blur-[2px] flex items-end justify-center no-print">
+      <div id="day-preview-sheet" style="padding-bottom: calc(var(--safe-bottom) + 20px);" class="w-full max-w-[480px] journal-card rounded-t-3xl rounded-b-none p-5 animate-fade shadow-xl">
+        <div class="w-10 h-1 bg-divider rounded-full mx-auto mb-4"></div>
+        <div class="flex items-start justify-between mb-3">
+          <div>
+            <p id="preview-weekday" class="text-xs uppercase tracking-wider text-sage font-semibold"></p>
+            <h3 id="preview-date-title" class="font-serif text-2xl font-semibold text-forest"></h3>
+          </div>
+          <button type="button" id="close-preview-btn" class="p-2 rounded-full text-muted hover:bg-sand" aria-label="Close preview">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div id="preview-body" class="space-y-2.5 text-sm mb-5"></div>
+        <button type="button" id="preview-open-entry-btn" class="w-full py-3.5 px-4 rounded-xl bg-forest text-paper font-medium text-sm tracking-wide shadow-sm active:opacity-90">
+          Open Daily Entry
+        </button>
+      </div>
+    </div>
+
+    <!-- Fixed 4-Tab Bottom Navigation -->
+    <nav class="bottom-nav fixed bottom-0 left-0 right-0 z-30 no-print" aria-label="Main Navigation">
+      <div class="grid grid-cols-4 h-16 px-2">
+        <button type="button" data-tab="year" class="nav-btn flex flex-col items-center justify-center gap-1 text-forest">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-18c-3 3.5-6 6-6 9.5a6 6 0 0012 0C18 9 15 6.5 12 3z"/>
+          </svg>
+          <span class="text-[11px] font-semibold tracking-wide">Year</span>
+        </button>
+        <button type="button" data-tab="insights" class="nav-btn flex flex-col items-center justify-center gap-1 text-muted">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M7 16V9m5 7V5m5 11v-4"/>
+          </svg>
+          <span class="text-[11px] font-medium tracking-wide">Insights</span>
+        </button>
+        <button type="button" data-tab="trackers" class="nav-btn flex flex-col items-center justify-center gap-1 text-muted">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/>
+            <rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/>
+          </svg>
+          <span class="text-[11px] font-medium tracking-wide">Trackers</span>
+        </button>
+        <button type="button" data-tab="settings" class="nav-btn flex flex-col items-center justify-center gap-1 text-muted">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          <span class="text-[11px] font-medium tracking-wide">Settings</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * DIGITAL BULLET JOURNAL — COMPLETE MULTI-YEAR PWA ARCHITECTURE
+     * Single Source of Truth | IndexedDB + localStorage | Zero External Telemetry
+     * ============================================================================
+     */
+
+    // ----------------------------------------------------------------------------
+    // 1. PWA MANIFEST & OFFLINE SERVICE WORKER REGISTRATION
+    // ----------------------------------------------------------------------------
+    (function initPWA() {
+      try {
+        const icons = window.__BOTANICAL_ICONS__ || {};
+        const manifestObj = {
+          name: 'Digital Bullet Journal — A Year in Squares',
+          short_name: 'Bullet Journal',
+          description: 'A calm, private Digital Bullet Journal, yearly tracker, and wellbeing companion.',
+          start_url: '.',
+          display: 'standalone',
+          orientation: 'portrait',
+          background_color: '#FAF7F0',
+          theme_color: '#FAF7F0',
+          icons: [
+            {
+              src: icons.png192 || '',
+              sizes: '192x192',
+              type: 'image/png',
+              purpose: 'any maskable'
+            },
+            {
+              src: icons.png512 || '',
+              sizes: '512x512',
+              type: 'image/png',
+              purpose: 'any maskable'
+            }
+          ]
+        };
+
+        const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+        const manifestUrl = URL.createObjectURL(manifestBlob);
+        const manifestLink = document.createElement('link');
+        manifestLink.rel = 'manifest';
+        manifestLink.href = manifestUrl;
+        document.head.appendChild(manifestLink);
+
+        if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+          const swCode = `
+            const CACHE_NAME = 'bujo-pwa-v3';
+            self.addEventListener('install', (event) => {
+              self.skipWaiting();
+            });
+            self.addEventListener('activate', (event) => {
+              event.waitUntil(
+                caches.keys().then((keys) =>
+                  Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+                ).then(() => self.clients.claim())
+              );
+            });
+            self.addEventListener('fetch', (event) => {
+              if (event.request.method !== 'GET') return;
+              const url = new URL(event.request.url);
+              if (url.hostname.includes('open-meteo.com')) return;
+              event.respondWith(
+                caches.open(CACHE_NAME).then((cache) =>
+                  cache.match(event.request).then((cached) => {
+                    const fetchPromise = fetch(event.request).then((response) => {
+                      if (response && response.status === 200) {
+                        cache.put(event.request, response.clone());
+                      }
+                      return response;
+                    }).catch(() => cached);
+                    return cached || fetchPromise;
+                  })
+                )
+              );
+            });
+          `;
+          const swBlob = new Blob([swCode], { type: 'application/javascript' });
+          const swUrl = URL.createObjectURL(swBlob);
+          navigator.serviceWorker.register(swUrl).catch(() => {});
+        }
+      } catch (err) {
+        console.warn('PWA setup notice:', err);
+      }
+    })();
+
+    // ----------------------------------------------------------------------------
+    // 2. MULTI-YEAR CALENDAR ENGINE (REAL GREGORIAN ALIGNMENT, MON–SUN)
+    // ----------------------------------------------------------------------------
+    const MONTH_NAMES = [
+      'January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December'
+    ];
+    const MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const WEEKDAY_SHORT = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    const WEEKDAY_FULL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+    function isLeapYear(year) {
+      return (year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0);
+    }
+
+    function getDaysInYear(year) {
+      return isLeapYear(year) ? 366 : 365;
+    }
+
+    function getDaysInMonth(year, monthIndex) {
+      return new Date(year, monthIndex + 1, 0).getDate();
+    }
+
+    // Returns 0 for Monday ... 6 for Sunday
+    function getMondayBasedWeekday(year, monthIndex, day) {
+      const jsDay = new Date(year, monthIndex, day).getDay(); // 0=Sun..6=Sat
+      return (jsDay + 6) % 7;
+    }
+
+    function formatDateKey(year, monthIndex, day) {
+      const m = String(monthIndex + 1).padStart(2, '0');
+      const d = String(day).padStart(2, '0');
+      return `${year}-${m}-${d}`;
+    }
+
+    function parseDateKey(dateKey) {
+      const [y, m, d] = dateKey.split('-').map(Number);
+      return { year: y, monthIndex: m - 1, day: d };
+    }
+
+    function getAllDatesForYear(year) {
+      const dates = [];
+      for (let m = 0; m < 12; m++) {
+        const days = getDaysInMonth(year, m);
+        for (let d = 1; d <= days; d++) {
+          dates.push(formatDateKey(year, m, d));
+        }
+      }
+      return dates;
+    }
+
+    function formatPrettyDate(dateKey) {
+      const { year, monthIndex, day } = parseDateKey(dateKey);
+      const dt = new Date(year, monthIndex, day);
+      return {
+        weekday: WEEKDAY_FULL[dt.getDay()],
+        title: `${day} ${MONTH_NAMES[monthIndex]} ${year}`
+      };
+    }
+
+    function getDefaultInitialDate() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const targetYear = y >= 2026 && y <= 2035 ? y : 2027;
+      return formatDateKey(targetYear, now.getMonth(), now.getDate());
+    }
+
+    // ----------------------------------------------------------------------------
+    // 3. COLOR PALETTES & TRACKER DEFINITIONS
+    // ----------------------------------------------------------------------------
+    const EMPTY_SQUARE_COLOR = '#EFECE4';
+
+    const PALETTE_PRESETS = {
+      botanical: {
+        name: 'Botanical Paper (Default)',
+        sleepDuration: ['#DCEAF5', '#B5D3EB', '#86B4DA', '#568BB8', '#33628B', '#1B3B58'],
+        mood: ['#DCE8DC', '#B4D1B8', '#84B08D', '#528761', '#265439'],
+        anxiety: ['#F7E2D4', '#EDC1A6', '#DE9773', '#BD6D49', '#8A4428'],
+        sleepQuality: ['#E9E2F5', '#CFC0EA', '#AE97DB', '#8669BF', '#583C91'],
+        weather: {
+          sunny: '#F4DF92',
+          partlyCloudy: '#D7E5D8',
+          cloudy: '#C4CFD6',
+          rain: '#9BB7CC',
+          storm: '#6C8499',
+          snow: '#E3EEF5'
+        },
+        habits: ['#E3EFE4', '#BFD9C2', '#8BB893', '#528A60', '#245235']
+      },
+      autumn: {
+        name: 'Warm Sepia & Terracotta',
+        sleepDuration: ['#E3ECEF', '#BED2DA', '#91B1BE', '#628B9C', '#3E6575', '#22404D'],
+        mood: ['#E6E8D8', '#C6CCA9', '#9EA875', '#6F7D48', '#445225'],
+        anxiety: ['#F8E3D2', '#EFC2A0', '#DE9868', '#C06A38', '#89401B'],
+        sleepQuality: ['#EDE2EC', '#D6BBD3', '#B88EB4', '#91608D', '#62375F'],
+        weather: {
+          sunny: '#F3D882',
+          partlyCloudy: '#DFDFC8',
+          cloudy: '#C9C6BE',
+          rain: '#98AEBC',
+          storm: '#6B7D8A',
+          snow: '#EAECEF'
+        },
+        habits: ['#EAE7D6', '#CEC8A5', '#ABA370', '#7E7842', '#4F4B22']
+      },
+      mist: {
+        name: 'Morning Mist & Slate',
+        sleepDuration: ['#DFECF4', '#B8D5E6', '#8AB7D2', '#5A91B3', '#366889', '#1D4159'],
+        mood: ['#DCEAE6', '#B3D3CA', '#82B3A6', '#50897B', '#25564B'],
+        anxiety: ['#F5E4DC', '#E8C4B4', '#D69B83', '#B67157', '#844832'],
+        sleepQuality: ['#E5E6F5', '#C5C8EA', '#9DA3DA', '#7178BF', '#474D91'],
+        weather: {
+          sunny: '#F5E39C',
+          partlyCloudy: '#D8E4DF',
+          cloudy: '#C5CDD3',
+          rain: '#96B2C7',
+          storm: '#687F93',
+          snow: '#E6EFF5'
+        },
+        habits: ['#E0ECE8', '#B9D6CC', '#88B6A7', '#538978', '#265446']
+      }
+    };
+
+    const TRACKERS_META = [
+      {
+        id: 'sleepDuration',
+        title: 'Sleep Duration',
+        shortTitle: 'Sleep hrs',
+        description: 'Recorded hours of rest across the night.',
+        legend: [
+          { idx: 0, label: '1–2h' },
+          { idx: 1, label: '3–4h' },
+          { idx: 2, label: '5–6h' },
+          { idx: 3, label: '7–8h' },
+          { idx: 4, label: '9–10h' },
+          { idx: 5, label: '11h+' }
+        ]
+      },
+      {
+        id: 'mood',
+        title: 'Mood',
+        shortTitle: 'Mood',
+        description: 'Daily emotional tone on a gentle 1 to 5 scale.',
+        legend: [
+          { idx: 0, label: '1' },
+          { idx: 1, label: '2' },
+          { idx: 2, label: '3' },
+          { idx: 3, label: '4' },
+          { idx: 4, label: '5' }
+        ]
+      },
+      {
+        id: 'anxiety',
+        title: 'Anxiety',
+        shortTitle: 'Anxiety',
+        description: 'Recorded tension or restlessness (1 calm to 5 heightened).',
+        legend: [
+          { idx: 0, label: '1' },
+          { idx: 1, label: '2' },
+          { idx: 2, label: '3' },
+          { idx: 3, label: '4' },
+          { idx: 4, label: '5' }
+        ]
+      },
+      {
+        id: 'sleepQuality',
+        title: 'Sleep Quality',
+        shortTitle: 'Quality',
+        description: 'How restorative your rest felt on waking (1 to 5).',
+        legend: [
+          { idx: 0, label: '1' },
+          { idx: 1, label: '2' },
+          { idx: 2, label: '3' },
+          { idx: 3, label: '4' },
+          { idx: 4, label: '5' }
+        ]
+      },
+      {
+        id: 'weather',
+        title: 'Weather',
+        shortTitle: 'Weather',
+        description: 'Local sky and weather conditions recorded for the day.',
+        legend: [
+          { key: 'sunny', label: 'Sunny' },
+          { key: 'partlyCloudy', label: 'Partly' },
+          { key: 'cloudy', label: 'Cloudy' },
+          { key: 'rain', label: 'Rain' },
+          { key: 'storm', label: 'Storm' },
+          { key: 'snow', label: 'Snow' }
+        ]
+      },
+      {
+        id: 'habits',
+        title: 'Daily Habits',
+        shortTitle: 'Habits',
+        description: 'Proportion of your daily habits completed.',
+        legend: [
+          { idx: 0, label: '0%' },
+          { idx: 1, label: '25%' },
+          { idx: 2, label: '50%' },
+          { idx: 3, label: '75%' },
+          { idx: 4, label: '100%' }
+        ]
+      }
+    ];
+
+    const WEATHER_OPTIONS = [
+      { key: 'sunny', label: 'Sunny & Clear' },
+      { key: 'partlyCloudy', label: 'Partly Cloudy' },
+      { key: 'cloudy', label: 'Overcast / Cloudy' },
+      { key: 'rain', label: 'Rain / Drizzle' },
+      { key: 'storm', label: 'Wind / Storm' },
+      { key: 'snow', label: 'Snow / Frost' }
+    ];
+
+    // ----------------------------------------------------------------------------
+    // 4. SINGLE SOURCE OF TRUTH DATA STORE (IndexedDB + localStorage Fallback)
+    // ----------------------------------------------------------------------------
+    const STORAGE_KEY = 'digital_bujo_multi_year_v1';
+    const LEGACY_2027_KEY = 'digital_bujo_2027_v1';
+    const DB_NAME = 'DigitalBujoDB';
+    const DB_STORE = 'journalStore';
+
+    function createDefaultState() {
+      return {
+        version: 2,
+        records: {},
+        habits: [
+          { id: 'hab_water', name: 'Drink water on waking', active: true },
+          { id: 'hab_outside', name: 'Step outside for fresh air', active: true },
+          { id: 'hab_read', name: 'Read or rest away from screens', active: true },
+          { id: 'hab_journal', name: 'Evening check-in', active: true }
+        ],
+        activeSleepSession: null, // { bedtimeISO: string, targetDate: 'YYYY-MM-DD' }
+        settings: {
+          paletteKey: 'botanical',
+          customColors: {},
+          autoWeather: false,
+          lastWeatherCoords: null,
+          largeText: false,
+          pinCode: null
+        }
+      };
+    }
+
+    let appState = createDefaultState();
+
+    function openBujoDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error('IndexedDB unavailable'));
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(DB_STORE)) {
+            db.createObjectStore(DB_STORE);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function loadPersistentState() {
+      let loaded = null;
+      try {
+        const db = await openBujoDB();
+        loaded = await new Promise((resolve) => {
+          const tx = db.transaction(DB_STORE, 'readonly');
+          const store = tx.objectStore(DB_STORE);
+          const req = store.get('mainState');
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        });
+      } catch (_) {}
+
+      if (!loaded) {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_2027_KEY);
+          if (raw) loaded = JSON.parse(raw);
+        } catch (_) {}
+      }
+
+      if (loaded && typeof loaded === 'object') {
+        const def = createDefaultState();
+        appState = {
+          ...def,
+          ...loaded,
+          records: loaded.records || {},
+          habits: Array.isArray(loaded.habits) ? loaded.habits : def.habits,
+          settings: { ...def.settings, ...(loaded.settings || {}) }
+        };
+      }
+
+      if (appState.settings.largeText) {
+        document.body.classList.add('large-text');
+      }
+    }
+
+    async function savePersistentState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (_) {}
+
+      try {
+        const db = await openBujoDB();
+        await new Promise((resolve) => {
+          const tx = db.transaction(DB_STORE, 'readwrite');
+          tx.objectStore(DB_STORE).put(appState, 'mainState');
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        });
+      } catch (_) {}
+    }
+
+    function getOrCreateRecord(dateKey) {
+      if (!appState.records[dateKey]) {
+        appState.records[dateKey] = {
+          date: dateKey,
+          sleep: null,        // { bedtime: '22:45', wakeup: '07:30', durationMinutes: 525 }
+          mood: null,         // 1..5
+          anxiety: null,      // 1..5
+          sleepQuality: null, // 1..5
+          weather: null,      // { condition: 'sunny', tempC: 16, source: 'auto'|'manual' }
+          habits: {},         // { [habitId]: true }
+          notes: ''
+        };
+      }
+      return appState.records[dateKey];
+    }
+
+    function hasAnyRecordData(rec) {
+      if (!rec) return false;
+      const hasSleep = rec.sleep && (rec.sleep.durationMinutes > 0 || rec.sleep.bedtime || rec.sleep.wakeup);
+      const hasMood = typeof rec.mood === 'number';
+      const hasAnx = typeof rec.anxiety === 'number';
+      const hasQual = typeof rec.sleepQuality === 'number';
+      const hasWeather = rec.weather && rec.weather.condition;
+      const hasHabits = rec.habits && Object.values(rec.habits).some(Boolean);
+      const hasNotes = rec.notes && rec.notes.trim().length > 0;
+      return Boolean(hasSleep || hasMood || hasAnx || hasQual || hasWeather || hasHabits || hasNotes);
+    }
+
+    function cleanupEmptyRecord(dateKey) {
+      const rec = appState.records[dateKey];
+      if (rec && !hasAnyRecordData(rec)) {
+        delete appState.records[dateKey];
+      }
+    }
+
+    // ----------------------------------------------------------------------------
+    // 5. COLOR RESOLUTION & SLEEP CALCULATION HELPERS
+    // ----------------------------------------------------------------------------
+    function getActivePalette() {
+      const base = PALETTE_PRESETS[appState.settings.paletteKey] || PALETTE_PRESETS.botanical;
+      const custom = appState.settings.customColors || {};
+      return {
+        sleepDuration: custom.sleepDuration || base.sleepDuration,
+        mood: custom.mood || base.mood,
+        anxiety: custom.anxiety || base.anxiety,
+        sleepQuality: custom.sleepQuality || base.sleepQuality,
+        weather: { ...base.weather, ...(custom.weather || {}) },
+        habits: custom.habits || base.habits
+      };
+    }
+
+    function calculateSleepDurationMinutes(bedtimeStr, wakeupStr) {
+      if (!bedtimeStr || !wakeupStr) return null;
+      const [bh, bm] = bedtimeStr.split(':').map(Number);
+      const [wh, wm] = wakeupStr.split(':').map(Number);
+      if ([bh, bm, wh, wm].some((n) => Number.isNaN(n))) return null;
+      const bedTotal = bh * 60 + bm;
+      const wakeTotal = wh * 60 + wm;
+      let diff = wakeTotal - bedTotal;
+      if (diff <= 0) diff += 24 * 60; // Across midnight
+      return diff;
+    }
+
+    function formatDurationLabel(mins) {
+      if (typeof mins !== 'number' || mins <= 0) return '—';
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      return `${h}h ${String(m).padStart(2, '0')}m`;
+    }
+
+    function getSquareColor(trackerId, dateKey) {
+      const rec = appState.records[dateKey];
+      if (!rec) return EMPTY_SQUARE_COLOR;
+      const pal = getActivePalette();
+
+      if (trackerId === 'sleepDuration') {
+        const mins = rec.sleep?.durationMinutes;
+        if (!mins || mins <= 0) return EMPTY_SQUARE_COLOR;
+        const hrs = mins / 60;
+        if (hrs < 3) return pal.sleepDuration[0];
+        if (hrs < 5) return pal.sleepDuration[1];
+        if (hrs < 7) return pal.sleepDuration[2];
+        if (hrs < 9) return pal.sleepDuration[3];
+        if (hrs < 11) return pal.sleepDuration[4];
+        return pal.sleepDuration[5];
+      }
+
+      if (trackerId === 'mood') {
+        if (typeof rec.mood !== 'number') return EMPTY_SQUARE_COLOR;
+        return pal.mood[Math.min(4, Math.max(0, rec.mood - 1))];
+      }
+
+      if (trackerId === 'anxiety') {
+        if (typeof rec.anxiety !== 'number') return EMPTY_SQUARE_COLOR;
+        return pal.anxiety[Math.min(4, Math.max(0, rec.anxiety - 1))];
+      }
+
+      if (trackerId === 'sleepQuality') {
+        if (typeof rec.sleepQuality !== 'number') return EMPTY_SQUARE_COLOR;
+        return pal.sleepQuality[Math.min(4, Math.max(0, rec.sleepQuality - 1))];
+      }
+
+      if (trackerId === 'weather') {
+        const cond = rec.weather?.condition;
+        if (!cond || !pal.weather[cond]) return EMPTY_SQUARE_COLOR;
+        return pal.weather[cond];
+      }
+
+      if (trackerId === 'habits') {
+        const habitEntries = Object.entries(rec.habits || {}).filter(([, v]) => Boolean(v));
+        const activeIds = appState.habits.filter((h) => h.active).map((h) => h.id);
+        const total = Math.max(activeIds.length, habitEntries.length);
+        if (habitEntries.length === 0 || total === 0) return EMPTY_SQUARE_COLOR;
+        const ratio = Math.min(1, habitEntries.length / total);
+        if (ratio === 0) return pal.habits[0];
+        if (ratio <= 0.25) return pal.habits[1];
+        if (ratio <= 0.5) return pal.habits[2];
+        if (ratio < 1) return pal.habits[3];
+        return pal.habits[4];
+      }
+
+      return EMPTY_SQUARE_COLOR;
+    }
+
+    // ----------------------------------------------------------------------------
+    // 6. BOTANICAL YEAR TREE — BALANCED GROWTH & DECEMBER FESTIVE TRANSFORMATION
+    // ----------------------------------------------------------------------------
+    function computeYearTreeState(year) {
+      const yearPrefix = `${year}-`;
+      let balancedPoints = 0;
+      let recordedDays = 0;
+      let highestMonthLogged = -1;
+
+      Object.keys(appState.records).forEach((dateKey) => {
+        if (!dateKey.startsWith(yearPrefix)) return;
+        const rec = appState.records[dateKey];
+        if (!hasAnyRecordData(rec)) return;
+        recordedDays++;
+
+        const { monthIndex } = parseDateKey(dateKey);
+        if (monthIndex > highestMonthLogged) highestMonthLogged = monthIndex;
+
+        // Each of the 6 core categories contributes equally (1.0 pt max per day per category)
+        // Editing the same day recalculates from scratch so duplicates never inflate growth.
+        let dayScore = 0;
+        if (rec.sleep && rec.sleep.durationMinutes > 0) dayScore += 1;
+        if (typeof rec.mood === 'number') dayScore += 1;
+        if (typeof rec.anxiety === 'number') dayScore += 1;
+        if (typeof rec.sleepQuality === 'number') dayScore += 1;
+        if (rec.weather && rec.weather.condition) dayScore += 1;
+        if (rec.habits && Object.values(rec.habits).some(Boolean)) dayScore += 1;
+        balancedPoints += dayScore;
+      });
+
+      const now = new Date();
+      const calendarMonth = now.getFullYear() === year ? now.getMonth() : -1;
+      const effectiveMonth = Math.max(highestMonthLogged, calendarMonth);
+
+      // Growth score blends recorded entries across the year (never shrinks on missed days)
+      const growthRatio = Math.min(1, balancedPoints / 900);
+      let stage = 1; // Jan–Mar Seedling
+      if (effectiveMonth >= 11 || growthRatio >= 0.82) stage = 5; // December Evergreen / Festive
+      else if (effectiveMonth >= 9 || growthRatio >= 0.62) stage = 4; // Oct–Nov Mature Autumn Canopy
+      else if (effectiveMonth >= 6 || growthRatio >= 0.38) stage = 3; // Jul–Sep Full Canopy
+      else if (effectiveMonth >= 3 || growthRatio >= 0.14) stage = 2; // Apr–Jun Growing Branches
+
+      const isDecemberFestive = stage === 5 || highestMonthLogged === 11 || calendarMonth === 11;
+
+      // Auto-unlocked December decorations based on cumulative recorded entries
+      const unlockedDecorations = [];
+      if (isDecemberFestive) {
+        if (recordedDays >= 1) unlockedDecorations.push('fairyLights');
+        if (recordedDays >= 5) unlockedDecorations.push('garland');
+        if (recordedDays >= 12) unlockedDecorations.push('baubles');
+        if (recordedDays >= 20) unlockedDecorations.push('star');
+      }
+
+      const stageNames = {
+        1: 'Seedling & Early Roots',
+        2: 'Young Branches & First Leaves',
+        3: 'Expanding Summer Canopy',
+        4: 'Mature Autumn Canopy',
+        5: 'December Evergreen & Lights'
+      };
+
+      return {
+        stage,
+        stageLabel: stageNames[stage],
+        recordedDays,
+        balancedPoints,
+        growthRatio,
+        isDecemberFestive,
+        unlockedDecorations
+      };
+    }
+
+    function renderYearTreeSVG(year) {
+      const tree = computeYearTreeState(year);
+      const scale = 0.52 + tree.growthRatio * 0.48;
+      const leafColorPrimary = tree.stage === 4 ? '#B7794B' : '#4E735A';
+      const leafColorSecondary = tree.stage === 4 ? '#D4A16A' : '#7CA186';
+      const leafColorHighlight = tree.stage === 4 ? '#E3BE8B' : '#A5C4AC';
+
+      if (tree.isDecemberFestive) {
+        const hasLights = tree.unlockedDecorations.includes('fairyLights');
+        const hasGarland = tree.unlockedDecorations.includes('garland');
+        const hasBaubles = tree.unlockedDecorations.includes('baubles');
+        const hasStar = tree.unlockedDecorations.includes('star');
+
+        return `
+          <svg viewBox="0 0 260 210" class="w-full max-w-[260px] h-auto mx-auto block" role="img" aria-label="Your ${year} Evergreen Tree">
+            <ellipse cx="130" cy="188" rx="76" ry="9" fill="#E8E1D3"/>
+            <path d="M123 186 L125 154 L135 154 L137 186 Z" fill="#5D473A"/>
+            <!-- Layered Botanical Evergreen Boughs -->
+            <path d="M130 34 L72 158 L188 158 Z" fill="#294A39"/>
+            <path d="M130 30 L82 122 L178 122 Z" fill="#355B47"/>
+            <path d="M130 28 L94 86 L166 86 Z" fill="#467059"/>
+            ${hasGarland ? `
+              <path d="M98 76 Q130 92 162 76" fill="none" stroke="#E5C87B" stroke-width="2" stroke-dasharray="3 3"/>
+              <path d="M86 112 Q130 132 174 112" fill="none" stroke="#E5C87B" stroke-width="2.2" stroke-dasharray="3 3"/>
+              <path d="M76 146 Q130 168 184 146" fill="none" stroke="#E5C87B" stroke-width="2.4" stroke-dasharray="3 3"/>
+            ` : ''}
+            ${hasBaubles ? `
+              <circle cx="114" cy="70" r="4.2" fill="#C96F53"/>
+              <circle cx="146" cy="73" r="4.2" fill="#E5C87B"/>
+              <circle cx="102" cy="106" r="4.8" fill="#E5C87B"/>
+              <circle cx="132" cy="102" r="4.5" fill="#C96F53"/>
+              <circle cx="158" cy="108" r="4.8" fill="#D9E2EC"/>
+              <circle cx="92" cy="142" r="5" fill="#C96F53"/>
+              <circle cx="122" cy="138" r="5" fill="#E5C87B"/>
+              <circle cx="148" cy="143" r="5" fill="#C96F53"/>
+              <circle cx="170" cy="140" r="4.6" fill="#D9E2EC"/>
+            ` : ''}
+            ${hasLights ? `
+              <circle cx="122" cy="54" r="2.4" fill="#FFF3B0" class="twinkle-1"/>
+              <circle cx="139" cy="60" r="2.4" fill="#FFF3B0" class="twinkle-2"/>
+              <circle cx="108" cy="90" r="2.6" fill="#FFF3B0" class="twinkle-3"/>
+              <circle cx="149" cy="92" r="2.6" fill="#FFF3B0" class="twinkle-1"/>
+              <circle cx="96" cy="126" r="2.8" fill="#FFF3B0" class="twinkle-2"/>
+              <circle cx="130" cy="124" r="2.8" fill="#FFF3B0" class="twinkle-3"/>
+              <circle cx="163" cy="128" r="2.8" fill="#FFF3B0" class="twinkle-1"/>
+            ` : ''}
+            ${hasStar ? `
+              <polygon points="130,11 133.5,20 143,20 135.5,25.5 138,34.5 130,29 122,34.5 124.5,25.5 117,20 126.5,20" fill="#E6C36A"/>
+            ` : `
+              <circle cx="130" cy="24" r="3.5" fill="#E6C36A"/>
+            `}
+          </svg>
+        `;
+      }
+
+      return `
+        <svg viewBox="0 0 260 210" class="w-full max-w-[260px] h-auto mx-auto block" role="img" aria-label="Your ${year} Botanical Tree">
+          <!-- Soft Soil Mound & Delicate Roots -->
+          <ellipse cx="130" cy="186" rx="${48 + scale * 32}" ry="8" fill="#E8E1D3"/>
+          <path d="M126 184 Q112 189 98 187 M134 184 Q148 189 162 187 M130 185 L130 191" stroke="#8C7662" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+
+          <g transform="translate(130, 185) scale(${scale.toFixed(3)}) translate(-130, -185)">
+            <!-- Main Botanical Trunk -->
+            <path d="M125 185 Q126 145 127 112 L133 112 Q134 145 135 185 Z" fill="#6B5344"/>
+            ${tree.stage >= 2 ? `
+              <!-- Primary Branches -->
+              <path d="M128 136 Q106 122 90 106 M132 130 Q154 116 170 100 M130 114 Q130 88 130 68" stroke="#6B5344" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+            ` : ''}
+            ${tree.stage >= 3 ? `
+              <!-- Secondary Canopy Branches -->
+              <path d="M106 120 Q88 122 74 118 M154 114 Q172 116 186 112 M130 92 Q110 78 98 66 M130 88 Q150 74 162 62" stroke="#6B5344" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+            ` : ''}
+
+            <!-- Stage 1 Seedling Leaves -->
+            <path d="M130 112 Q112 102 106 112 Q116 120 130 112 Z" fill="${leafColorPrimary}"/>
+            <path d="M130 112 Q148 102 154 112 Q144 120 130 112 Z" fill="${leafColorSecondary}"/>
+            <path d="M130 112 Q124 92 130 84 Q136 92 130 112 Z" fill="${leafColorHighlight}"/>
+
+            ${tree.stage >= 2 ? `
+              <!-- Stage 2 Expanding Foliage Clusters -->
+              <circle cx="92" cy="104" r="18" fill="${leafColorPrimary}" opacity="0.9"/>
+              <circle cx="168" cy="98" r="18" fill="${leafColorSecondary}" opacity="0.9"/>
+              <circle cx="130" cy="76" r="22" fill="${leafColorPrimary}" opacity="0.92"/>
+              <circle cx="114" cy="88" r="15" fill="${leafColorHighlight}" opacity="0.85"/>
+              <circle cx="146" cy="86" r="15" fill="${leafColorHighlight}" opacity="0.85"/>
+            ` : ''}
+
+            ${tree.stage >= 3 ? `
+              <!-- Stage 3 Full Mid-Year Canopy -->
+              <circle cx="76" cy="114" r="20" fill="${leafColorSecondary}" opacity="0.88"/>
+              <circle cx="184" cy="110" r="20" fill="${leafColorPrimary}" opacity="0.88"/>
+              <circle cx="102" cy="68" r="21" fill="${leafColorPrimary}" opacity="0.9"/>
+              <circle cx="158" cy="66" r="21" fill="${leafColorSecondary}" opacity="0.9"/>
+              <circle cx="130" cy="52" r="24" fill="${leafColorHighlight}" opacity="0.9"/>
+            ` : ''}
+
+            ${tree.stage >= 4 ? `
+              <!-- Stage 4 Mature Autumn Canopy & Subtle Berries/Seeds -->
+              <circle cx="64" cy="104" r="16" fill="${leafColorHighlight}" opacity="0.85"/>
+              <circle cx="196" cy="100" r="16" fill="${leafColorHighlight}" opacity="0.85"/>
+              <circle cx="130" cy="42" r="18" fill="${leafColorPrimary}" opacity="0.85"/>
+              <circle cx="96" cy="94" r="2.8" fill="#8E3B2E"/>
+              <circle cx="156" cy="88" r="2.8" fill="#8E3B2E"/>
+              <circle cx="128" cy="68" r="2.8" fill="#8E3B2E"/>
+            ` : ''}
+          </g>
+        </svg>
+      `;
+    }
+
+    // ----------------------------------------------------------------------------
+    // 7. ROUTING & NAVIGATION STATE
+    // ----------------------------------------------------------------------------
+    let activeYear = Math.max(2027, new Date().getFullYear());
+    let currentTab = 'year';
+    let selectedTrackerId = 'sleepDuration';
+    let selectedEntryDate = getDefaultInitialDate();
+    let insightsTimeframe = 'monthly';
+    let insightsMonthA = new Date().getMonth();
+    let insightsMonthB = Math.max(0, new Date().getMonth() - 1);
+    let reflectionMonth = new Date().getMonth();
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const inner = document.getElementById('toast-inner');
+      if (!toast || !inner) return;
+      inner.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    function updateBottomNavUI() {
+      const activeVisualTab = currentTab === 'entry' ? 'trackers' : currentTab;
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        const isCurrent = btn.dataset.tab === activeVisualTab;
+        btn.classList.toggle('text-forest', isCurrent);
+        btn.classList.toggle('font-semibold', isCurrent);
+        btn.classList.toggle('text-muted', !isCurrent);
+      });
+    }
+
+    function navigateTo(tab, opts = {}) {
+      if (opts.trackerId) selectedTrackerId = opts.trackerId;
+      if (opts.entryDate) {
+        selectedEntryDate = opts.entryDate;
+        const parsed = parseDateKey(opts.entryDate);
+        if (parsed.year) activeYear = parsed.year;
+      }
+      if (typeof opts.year === 'number') activeYear = opts.year;
+      currentTab = tab;
+      updateBottomNavUI();
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openDayPreview(dateKey) {
+      selectedEntryDate = dateKey;
+      const pretty = formatPrettyDate(dateKey);
+      document.getElementById('preview-weekday').textContent = pretty.weekday;
+      document.getElementById('preview-date-title').textContent = pretty.title;
+
+      const rec = appState.records[dateKey];
+      const body = document.getElementById('preview-body');
+
+      if (!rec || !hasAnyRecordData(rec)) {
+        body.innerHTML = `
+          <div class="p-4 rounded-xl bg-sand/70 text-muted text-xs leading-relaxed">
+            No entries recorded for this day yet. Tap below to log sleep, mood, weather, habits, or notes.
+          </div>
+        `;
+      } else {
+        const weatherObj = WEATHER_OPTIONS.find((w) => w.key === rec.weather?.condition);
+        const completedHabits = Object.entries(rec.habits || {})
+          .filter(([, done]) => done)
+          .map(([id]) => appState.habits.find((h) => h.id === id)?.name || 'Habit');
+
+        body.innerHTML = `
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="p-2.5 rounded-xl bg-sand/60">
+              <span class="text-muted block">Sleep</span>
+              <strong class="text-forest font-semibold">${rec.sleep?.durationMinutes ? formatDurationLabel(rec.sleep.durationMinutes) : 'Not logged'}</strong>
+            </div>
+            <div class="p-2.5 rounded-xl bg-sand/60">
+              <span class="text-muted block">Weather</span>
+              <strong class="text-forest font-semibold">${weatherObj ? weatherObj.label : 'Not logged'}${typeof rec.weather?.tempC === 'number' ? ` (${rec.weather.tempC}°C)` : ''}</strong>
+            </div>
+            <div class="p-2.5 rounded-xl bg-sand/60">
+              <span class="text-muted block">Mood / Anxiety</span>
+              <strong class="text-forest font-semibold">${rec.mood ?? '—'}/5 · ${rec.anxiety ?? '—'}/5</strong>
+            </div>
+            <div class="p-2.5 rounded-xl bg-sand/60">
+              <span class="text-muted block">Sleep Quality</span>
+              <strong class="text-forest font-semibold">${rec.sleepQuality ? `${rec.sleepQuality}/5` : '—'}</strong>
+            </div>
+          </div>
+          ${completedHabits.length ? `<p class="text-xs text-ink"><span class="text-muted">Habits:</span> ${completedHabits.join(', ')}</p>` : ''}
+          ${rec.notes ? `<p class="text-xs italic text-muted border-l-2 border-sage pl-2.5 line-clamp-2">“${escapeHTML(rec.notes)}”</p>` : ''}
+        `;
+      }
+
+      document.getElementById('day-preview-backdrop').classList.remove('hidden');
+    }
+
+    function closeDayPreview() {
+      document.getElementById('day-preview-backdrop').classList.add('hidden');
+    }
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderYearSelectorHTML() {
+      const years = [2026, 2027, 2028, 2029, 2030];
+      if (!years.includes(activeYear)) years.push(activeYear);
+      years.sort((a, b) => a - b);
+
+      return `
+        <div class="inline-flex items-center gap-1 bg-card border border-divider rounded-full px-2 py-1 shadow-xs">
+          <button type="button" id="prev-year-btn" class="w-7 h-7 rounded-full flex items-center justify-center text-forest hover:bg-sand" aria-label="Previous year">‹</button>
+          <select id="active-year-select" aria-label="Select journal year" class="bg-transparent text-forest font-semibold text-sm px-1 focus:outline-none">
+            ${years.map((y) => `<option value="${y}" ${y === activeYear ? 'selected' : ''}>${y}</option>`).join('')}
+          </select>
+          <button type="button" id="next-year-btn" class="w-7 h-7 rounded-full flex items-center justify-center text-forest hover:bg-sand" aria-label="Next year">›</button>
+        </div>
+      `;
+    }
+
+    function bindYearSelectorEvents() {
+      const prevBtn = document.getElementById('prev-year-btn');
+      const nextBtn = document.getElementById('next-year-btn');
+      const sel = document.getElementById('active-year-select');
+      if (prevBtn) prevBtn.onclick = () => { activeYear -= 1; renderCurrentView(); };
+      if (nextBtn) nextBtn.onclick = () => { activeYear += 1; renderCurrentView(); };
+      if (sel) sel.onchange = (e) => { activeYear = Number(e.target.value); renderCurrentView(); };
+    }
+
+    // ----------------------------------------------------------------------------
+    // 8. SCREEN 1: YEAR OVERVIEW — HOME SCREEN
+    // ----------------------------------------------------------------------------
+    function renderYearOverview() {
+      const tree = computeYearTreeState(activeYear);
+      const yearDates = getAllDatesForYear(activeYear);
+      const todayKey = formatDateKey(
+        new Date().getFullYear(),
+        new Date().getMonth(),
+        new Date().getDate()
+      );
+      const quickEntryDate = todayKey.startsWith(`${activeYear}-`)
+        ? todayKey
+        : `${activeYear}-01-01`;
+
+      const miniTrackersHTML = TRACKERS_META.map((t) => {
+        let loggedCount = 0;
+        const cellsHTML = yearDates.map((dk) => {
+          const color = getSquareColor(t.id, dk);
+          if (color !== EMPTY_SQUARE_COLOR) loggedCount++;
+          return `<span class="block aspect-square rounded-[1.5px]" style="background-color:${color};"></span>`;
+        }).join('');
+
+        return `
+          <button type="button" data-open-tracker="${t.id}" class="journal-card p-3.5 text-left transition active:scale-[0.99] w-full">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-serif text-lg font-semibold text-forest">${t.title}</span>
+              <span class="text-[11px] text-muted">${loggedCount}d</span>
+            </div>
+            <div class="grid gap-[2px]" style="grid-template-columns: repeat(25, minmax(0, 1fr));">
+              ${cellsHTML}
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <div class="animate-fade space-y-5">
+          <!-- Editorial Header -->
+          <header class="flex items-start justify-between pt-1">
+            <div>
+              <h1 class="font-serif text-4xl font-semibold text-forest tracking-tight leading-none">${activeYear}.</h1>
+              <p class="text-xs text-muted tracking-wide mt-1">A year in squares.</p>
+            </div>
+            <div class="flex flex-col items-end gap-2">
+              ${renderYearSelectorHTML()}
+              <button type="button" id="home-log-today-btn" class="px-3.5 py-2 rounded-full bg-forest text-paper text-xs font-medium shadow-xs active:opacity-90">
+                + Log Day
+              </button>
+            </div>
+          </header>
+
+          <!-- Botanical Year Tree Card -->
+          <section class="journal-card p-4 text-center">
+            <div class="flex items-center justify-between text-[11px] text-muted mb-1">
+              <span class="uppercase tracking-wider font-semibold text-sage">Your ${activeYear} Tree</span>
+              <span>${tree.recordedDays} / ${yearDates.length} days recorded</span>
+            </div>
+            <div class="py-1">
+              ${renderYearTreeSVG(activeYear)}
+            </div>
+            <p class="font-serif text-base font-medium text-forest mt-1">${tree.stageLabel}</p>
+            <p class="text-[11px] text-muted mt-0.5">
+              ${tree.isDecemberFestive
+                ? `Festive season unlocked (${tree.unlockedDecorations.length}/4 ornaments lit)`
+                : 'Grows steadily with every saved entry—never shrinks on quiet days.'}
+            </p>
+          </section>
+
+          <!-- Six Overview Grids -->
+          <section class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="font-serif text-xl font-semibold text-forest">Six Trackers Overview</h2>
+              <span class="text-[11px] text-muted">Tap any card to open</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${miniTrackersHTML}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function bindYearOverviewEvents() {
+      bindYearSelectorEvents();
+      const logBtn = document.getElementById('home-log-today-btn');
+      if (logBtn) {
+        logBtn.onclick = () => {
+          const now = new Date();
+          const targetDate = now.getFullYear() === activeYear
+            ? formatDateKey(activeYear, now.getMonth(), now.getDate())
+            : `${activeYear}-01-01`;
+          navigateTo('entry', { entryDate: targetDate });
+        };
+      }
+
+      document.querySelectorAll('[data-open-tracker]').forEach((card) => {
+        card.onclick = () => navigateTo('trackers', { trackerId: card.dataset.openTracker });
+      });
+    }
+
+    // ----------------------------------------------------------------------------
+    // 9. SCREEN 2: INDIVIDUAL TRACKER CALENDARS (ALL 12 MONTHS VERTICAL)
+    // ----------------------------------------------------------------------------
+    function renderTrackerCalendarsView() {
+      const tracker = TRACKERS_META.find((t) => t.id === selectedTrackerId) || TRACKERS_META[0];
+      const pal = getActivePalette();
+
+      const tabsHTML = TRACKERS_META.map((t) => {
+        const active = t.id === tracker.id;
+        return `
+          <button type="button" data-select-tracker="${t.id}" class="shrink-0 px-3.5 py-2 rounded-full text-xs font-medium transition ${
+            active ? 'bg-forest text-paper shadow-xs' : 'journal-card text-muted hover:text-forest'
+          }">
+            ${t.shortTitle}
+          </button>
+        `;
+      }).join('');
+
+      const legendHTML = tracker.legend.map((item) => {
+        const color = tracker.id === 'weather'
+          ? pal.weather[item.key]
+          : pal[tracker.id][item.idx];
+        return `
+          <div class="flex items-center gap-1.5">
+            <span class="w-3.5 h-3.5 rounded-[4px] border border-black/5 shrink-0" style="background-color:${color};"></span>
+            <span class="text-[11px] text-muted">${item.label}</span>
+          </div>
+        `;
+      }).join('');
+
+      const monthsHTML = MONTH_NAMES.map((mName, mIdx) => {
+        const daysCount = getDaysInMonth(activeYear, mIdx);
+        const startOffset = getMondayBasedWeekday(activeYear, mIdx, 1);
+
+        let gridCells = '';
+        for (let blank = 0; blank < startOffset; blank++) {
+          gridCells += `<div class="aspect-square"></div>`;
+        }
+        for (let d = 1; d <= daysCount; d++) {
+          const dk = formatDateKey(activeYear, mIdx, d);
+          const bgColor = getSquareColor(tracker.id, dk);
+          // Pure color squares without numbers/text inside as requested
+          gridCells += `
+            <button
+              type="button"
+              data-date-square="${dk}"
+              aria-label="${d} ${mName} ${activeYear}"
+              class="square-cell aspect-square w-full rounded-[6px] border border-black/[0.04]"
+              style="background-color:${bgColor};"
+            ></button>
+          `;
+        }
+
+        return `
+          <article class="journal-card p-4">
+            <div class="flex items-baseline justify-between mb-3">
+              <h3 class="font-serif text-xl font-semibold text-forest">${mName}</h3>
+              <span class="text-[11px] text-muted">${activeYear}</span>
+            </div>
+            <div class="grid grid-cols-7 gap-1.5 mb-1.5 text-center">
+              ${WEEKDAY_SHORT.map((w) => `<span class="text-[10px] font-medium text-muted uppercase">${w}</span>`).join('')}
+            </div>
+            <div class="grid grid-cols-7 gap-1.5">
+              ${gridCells}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      return `
+        <div class="animate-fade space-y-4">
+          <header class="flex items-center justify-between pt-1">
+            <div>
+              <h1 class="font-serif text-3xl font-semibold text-forest">${tracker.title}</h1>
+              <p class="text-xs text-muted mt-0.5">${tracker.description}</p>
+            </div>
+            ${renderYearSelectorHTML()}
+          </header>
+
+          <!-- Horizontal Category Selector -->
+          <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+            ${tabsHTML}
+          </div>
+
+          <!-- Color Legend -->
+          <div class="journal-card p-3 flex flex-wrap items-center gap-x-3.5 gap-y-2">
+            <div class="flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded-[4px] border border-black/5" style="background-color:${EMPTY_SQUARE_COLOR};"></span>
+              <span class="text-[11px] text-muted">Empty</span>
+            </div>
+            ${legendHTML}
+          </div>
+
+          <!-- 12 Stacked Months -->
+          <div class="space-y-4">
+            ${monthsHTML}
+          </div>
+        </div>
+      `;
+    }
+
+    function bindTrackerCalendarsEvents() {
+      bindYearSelectorEvents();
+      document.querySelectorAll('[data-select-tracker]').forEach((btn) => {
+        btn.onclick = () => {
+          selectedTrackerId = btn.dataset.selectTracker;
+          renderCurrentView();
+        };
+      });
+
+      document.querySelectorAll('[data-date-square]').forEach((sq) => {
+        sq.onclick = () => openDayPreview(sq.dataset.dateSquare);
+      });
+    }
+
+    // ----------------------------------------------------------------------------
+    // 10. SCREEN 3: DEDICATED DAILY ENTRY SCREEN (ONE SOURCE OF TRUTH)
+    // ----------------------------------------------------------------------------
+    function renderDailyEntryView() {
+      const pretty = formatPrettyDate(selectedEntryDate);
+      const rec = appState.records[selectedEntryDate] || {
+        date: selectedEntryDate,
+        sleep: null,
+        mood: null,
+        anxiety: null,
+        sleepQuality: null,
+        weather: null,
+        habits: {},
+        notes: ''
+      };
+
+      const bedtimeVal = rec.sleep?.bedtime || '';
+      const wakeupVal = rec.sleep?.wakeup || '';
+      const durationLabel = rec.sleep?.durationMinutes
+        ? formatDurationLabel(rec.sleep.durationMinutes)
+        : '—';
+
+      const activeSessionBanner = appState.activeSleepSession
+        ? `
+          <div class="p-3 rounded-xl bg-sage/15 border border-sage/30 flex items-center justify-between gap-2 mb-3">
+            <div class="text-xs">
+              <p class="font-semibold text-forest">Bedtime active since ${new Date(appState.activeSleepSession.bedtimeISO).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</p>
+              <p class="text-muted text-[11px]">Tap “I woke up now” when morning arrives.</p>
+            </div>
+            <button type="button" id="wake-up-now-btn" class="shrink-0 px-3 py-2 rounded-lg bg-forest text-paper text-xs font-medium">
+              I woke up now
+            </button>
+          </div>
+        `
+        : '';
+
+      const renderRatingRow = (field, title, subtitle, value) => `
+        <section class="journal-card p-4">
+          <div class="flex items-baseline justify-between mb-3">
+            <div>
+              <h2 class="font-serif text-xl font-semibold text-forest">${title}</h2>
+              <p class="text-[11px] text-muted">${subtitle}</p>
+            </div>
+            <span class="text-xs font-semibold text-sage">${value ? `${value} / 5` : 'Not set'}</span>
+          </div>
+          <div class="grid grid-cols-5 gap-2">
+            ${[1, 2, 3, 4, 5].map((num) => {
+              const selected = value === num;
+              return `
+                <button type="button" data-rate-field="${field}" data-rate-val="${num}"
+                  class="h-12 rounded-xl font-semibold text-sm border transition ${
+                    selected
+                      ? 'bg-forest text-paper border-forest shadow-xs'
+                      : 'bg-paper text-ink border-divider hover:border-sage'
+                  }">
+                  ${num}
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </section>
+      `;
+
+      const weatherBtnsHTML = WEATHER_OPTIONS.map((w) => {
+        const selected = rec.weather?.condition === w.key;
+        return `
+          <button type="button" data-weather-cond="${w.key}"
+            class="py-2.5 px-3 rounded-xl text-xs font-medium border text-left transition ${
+              selected ? 'bg-forest text-paper border-forest' : 'bg-paper text-ink border-divider'
+            }">
+            ${w.label}
+          </button>
+        `;
+      }).join('');
+
+      // Combine currently active habits + any archived habits that were checked on this historic date
+      const habitMap = new Map();
+      appState.habits.forEach((h) => {
+        if (h.active || rec.habits?.[h.id]) {
+          habitMap.set(h.id, h);
+        }
+      });
+      Object.keys(rec.habits || {}).forEach((id) => {
+        if (rec.habits[id] && !habitMap.has(id)) {
+          habitMap.set(id, { id, name: 'Archived Habit', active: false });
+        }
+      });
+
+      const habitsListHTML = Array.from(habitMap.values()).map((h) => {
+        const checked = Boolean(rec.habits?.[h.id]);
+        return `
+          <label class="flex items-center gap-3 p-3 rounded-xl bg-paper border border-divider cursor-pointer">
+            <input type="checkbox" data-toggle-habit="${h.id}" ${checked ? 'checked' : ''}
+              class="w-5 h-5 rounded accent-[#1F3A2E]" />
+            <span class="text-sm ${checked ? 'text-forest font-medium' : 'text-ink'}">${escapeHTML(h.name)}</span>
+          </label>
+        `;
+      }).join('');
+
+      return `
+        <div class="animate-fade space-y-4">
+          <!-- Top Bar -->
+          <header class="flex items-center justify-between pt-1">
+            <button type="button" id="entry-back-btn" class="inline-flex items-center gap-1 text-xs font-medium text-forest px-2.5 py-2 rounded-xl hover:bg-sand">
+              ‹ Back
+            </button>
+            <div class="text-center">
+              <p class="text-[11px] uppercase tracking-wider text-sage font-semibold">${pretty.weekday}</p>
+              <h1 class="font-serif text-2xl font-semibold text-forest">${pretty.title}</h1>
+            </div>
+            <input type="date" id="entry-date-picker" value="${selectedEntryDate}" aria-label="Change date"
+              class="text-xs bg-card border border-divider rounded-xl px-2 py-1.5 text-forest max-w-[125px]" />
+          </header>
+
+          <!-- A. Sleep Tracking -->
+          <section class="journal-card p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="font-serif text-xl font-semibold text-forest">Sleep Tracking</h2>
+                <p class="text-[11px] text-muted">Across-midnight calculation · No external health tracking</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-sand text-forest text-xs font-semibold">
+                ${durationLabel}
+              </span>
+            </div>
+
+            ${activeSessionBanner}
+
+            <button type="button" id="going-to-bed-btn" class="w-full py-3 px-4 rounded-xl bg-sage/15 border border-sage/35 text-forest font-medium text-xs hover:bg-sage/20">
+              I’m going to bed now
+            </button>
+
+            <div class="grid grid-cols-2 gap-3 pt-1">
+              <div>
+                <label class="block text-[11px] text-muted mb-1" for="sleep-bedtime-input">Bedtime</label>
+                <input type="time" id="sleep-bedtime-input" value="${bedtimeVal}"
+                  class="w-full rounded-xl border border-divider bg-paper px-3 py-2 text-ink" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-muted mb-1" for="sleep-wakeup-input">Wake-up time</label>
+                <input type="time" id="sleep-wakeup-input" value="${wakeupVal}"
+                  class="w-full rounded-xl border border-divider bg-paper px-3 py-2 text-ink" />
+              </div>
+            </div>
+            ${(bedtimeVal || wakeupVal) ? `
+              <div class="flex justify-end">
+                <button type="button" id="clear-sleep-btn" class="text-[11px] text-muted underline">Clear sleep entry</button>
+              </div>
+            ` : ''}
+          </section>
+
+          <!-- B, C, D. 1-5 Ratings -->
+          ${renderRatingRow('mood', 'Mood', '1 = low / heavy · 5 = bright / buoyant', rec.mood)}
+          ${renderRatingRow('anxiety', 'Anxiety', '1 = calm / settled · 5 = tense / overwhelmed', rec.anxiety)}
+          ${renderRatingRow('sleepQuality', 'Sleep Quality', '1 = restless · 5 = deeply restorative', rec.sleepQuality)}
+
+          <!-- E. Weather -->
+          <section class="journal-card p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="font-serif text-xl font-semibold text-forest">Weather</h2>
+                <p class="text-[11px] text-muted">
+                  ${rec.weather?.condition
+                    ? `Recorded${typeof rec.weather.tempC === 'number' ? ` · ${rec.weather.tempC}°C` : ''}`
+                    : 'Fetch local weather or choose manually'}
+                </p>
+              </div>
+              <button type="button" id="fetch-weather-btn" class="px-3 py-2 rounded-xl bg-sand text-forest text-xs font-medium">
+                Auto-fetch
+              </button>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              ${weatherBtnsHTML}
+            </div>
+          </section>
+
+          <!-- F. Daily Habits -->
+          <section class="journal-card p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="font-serif text-xl font-semibold text-forest">Daily Habits</h2>
+                <p class="text-[11px] text-muted">Historical completions are always preserved</p>
+              </div>
+            </div>
+            <div class="space-y-2">
+              ${habitsListHTML || '<p class="text-xs text-muted">No habits yet. Add one below.</p>'}
+            </div>
+            <div class="flex gap-2 pt-1">
+              <input type="text" id="quick-add-habit-input" placeholder="Add a new habit..."
+                class="flex-1 rounded-xl border border-divider bg-paper px-3 py-2 text-ink" />
+              <button type="button" id="quick-add-habit-btn" class="px-4 py-2 rounded-xl bg-forest text-paper text-xs font-medium">
+                Add
+              </button>
+            </div>
+          </section>
+
+          <!-- G. Daily Notes -->
+          <section class="journal-card p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <h2 class="font-serif text-xl font-semibold text-forest">Journal Notes</h2>
+              <span id="notes-save-status" class="text-[11px] text-muted">Saved locally</span>
+            </div>
+            <textarea id="daily-notes-textarea" rows="5" placeholder="Write freely about your day..."
+              class="w-full rounded-xl border border-divider ruled-textarea px-3 text-ink focus:outline-none focus:border-sage">${escapeHTML(rec.notes || '')}</textarea>
+          </section>
+        </div>
+      `;
+    }
+
+    async function fetchLocalWeatherForDate(dateKey) {
+      if (!navigator.geolocation) {
+        showToast('Location unavailable—please pick weather manually');
+        return;
+      }
+      showToast('Checking local weather...');
+      navigator.geolocation.getCurrentPosition(
+        async (pos) => {
+          try {
+            // Round coordinates to ~1km precision for privacy; never store exact home address
+            const lat = Number(pos.coords.latitude.toFixed(2));
+            const lon = Number(pos.coords.longitude.toFixed(2));
+            appState.settings.lastWeatherCoords = { lat, lon };
+
+            const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=weathercode,temperature_2m_max&timezone=auto&start_date=${dateKey}&end_date=${dateKey}`;
+            const resp = await fetch(url);
+            if (!resp.ok) throw new Error('Weather API unavailable');
+            const data = await resp.json();
+
+            const code = data?.daily?.weathercode?.[0];
+            const temp = data?.daily?.temperature_2m_max?.[0];
+
+            let condition = 'partlyCloudy';
+            if (code === 0 || code === 1) condition = 'sunny';
+            else if (code === 2) condition = 'partlyCloudy';
+            else if (code === 3 || code === 45 || code === 48) condition = 'cloudy';
+            else if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) condition = 'rain';
+            else if ((code >= 71 && code <= 77) || code === 85 || code === 86) condition = 'snow';
+            else if (code >= 95) condition = 'storm';
+
+            const rec = getOrCreateRecord(dateKey);
+            rec.weather = {
+              condition,
+              tempC: typeof temp === 'number' ? Math.round(temp) : null,
+              source: 'auto'
+            };
+            await savePersistentState();
+            renderCurrentView();
+            showToast('Weather updated');
+          } catch (_) {
+            showToast('Could not fetch weather—select manually below');
+          }
+        },
+        () => {
+          showToast('Location permission declined—select weather manually');
+        },
+        { timeout: 8000 }
+      );
+    }
+
+    function bindDailyEntryEvents() {
+      document.getElementById('entry-back-btn').onclick = () => navigateTo('trackers');
+
+      document.getElementById('entry-date-picker').onchange = (e) => {
+        if (e.target.value) {
+          selectedEntryDate = e.target.value;
+          activeYear = parseDateKey(selectedEntryDate).year;
+          renderCurrentView();
+        }
+      };
+
+      // "I'm going to bed" button (prevents duplicate active session)
+      document.getElementById('going-to-bed-btn').onclick = async () => {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        const timeStr = `${hh}:${mm}`;
+
+        if (appState.activeSleepSession) {
+          showToast('Bedtime is already recorded for tonight');
+          return;
+        }
+
+        // If bedtime is in the evening (>= 18:00), associate wake-up with tomorrow; otherwise today
+        const target = new Date(now);
+        if (now.getHours() >= 18) target.setDate(target.getDate() + 1);
+        const targetDateKey = formatDateKey(target.getFullYear(), target.getMonth(), target.getDate());
+
+        appState.activeSleepSession = {
+          bedtimeISO: now.toISOString(),
+          bedtimeStr: timeStr,
+          targetDate: targetDateKey
+        };
+
+        const rec = getOrCreateRecord(selectedEntryDate);
+        rec.sleep = {
+          bedtime: timeStr,
+          wakeup: rec.sleep?.wakeup || '',
+          durationMinutes: calculateSleepDurationMinutes(timeStr, rec.sleep?.wakeup || '')
+        };
+
+        await savePersistentState();
+        renderCurrentView();
+        showToast(`Bedtime saved (${timeStr})`);
+      };
+
+      const wakeUpNowBtn = document.getElementById('wake-up-now-btn');
+      if (wakeUpNowBtn) {
+        wakeUpNowBtn.onclick = async () => {
+          const now = new Date();
+          const hh = String(now.getHours()).padStart(2, '0');
+          const mm = String(now.getMinutes()).padStart(2, '0');
+          const wakeStr = `${hh}:${mm}`;
+          const session = appState.activeSleepSession;
+          const bedStr = session?.bedtimeStr || '23:00';
+
+          const rec = getOrCreateRecord(selectedEntryDate);
+          rec.sleep = {
+            bedtime: bedStr,
+            wakeup: wakeStr,
+            durationMinutes: calculateSleepDurationMinutes(bedStr, wakeStr)
+          };
+          appState.activeSleepSession = null;
+          await savePersistentState();
+          renderCurrentView();
+          showToast(`Good morning · ${formatDurationLabel(rec.sleep.durationMinutes)}`);
+        };
+      }
+
+      const updateManualSleep = async () => {
+        const bed = document.getElementById('sleep-bedtime-input').value;
+        const wake = document.getElementById('sleep-wakeup-input').value;
+        const rec = getOrCreateRecord(selectedEntryDate);
+        if (!bed && !wake) {
+          rec.sleep = null;
+          cleanupEmptyRecord(selectedEntryDate);
+        } else {
+          rec.sleep = {
+            bedtime: bed,
+            wakeup: wake,
+            durationMinutes: calculateSleepDurationMinutes(bed, wake)
+          };
+        }
+        await savePersistentState();
+        renderCurrentView();
+      };
+
+      document.getElementById('sleep-bedtime-input').onchange = updateManualSleep;
+      document.getElementById('sleep-wakeup-input').onchange = updateManualSleep;
+
+      const clearSleepBtn = document.getElementById('clear-sleep-btn');
+      if (clearSleepBtn) {
+        clearSleepBtn.onclick = async () => {
+          const rec = getOrCreateRecord(selectedEntryDate);
+          rec.sleep = null;
+          appState.activeSleepSession = null;
+          cleanupEmptyRecord(selectedEntryDate);
+          await savePersistentState();
+          renderCurrentView();
+          showToast('Sleep entry cleared');
+        };
+      }
+
+      // 1-5 Ratings (Tap again to clear)
+      document.querySelectorAll('[data-rate-field]').forEach((btn) => {
+        btn.onclick = async () => {
+          const field = btn.dataset.rateField;
+          const val = Number(btn.dataset.rateVal);
+          const rec = getOrCreateRecord(selectedEntryDate);
+          rec[field] = rec[field] === val ? null : val;
+          cleanupEmptyRecord(selectedEntryDate);
+          await savePersistentState();
+          renderCurrentView();
+        };
+      });
+
+      // Weather selection
+      document.querySelectorAll('[data-weather-cond]').forEach((btn) => {
+        btn.onclick = async () => {
+          const cond = btn.dataset.weatherCond;
+          const rec = getOrCreateRecord(selectedEntryDate);
+          if (rec.weather?.condition === cond) {
+            rec.weather = null;
+          } else {
+            rec.weather = {
+              condition: cond,
+              tempC: rec.weather?.tempC ?? null,
+              source: 'manual'
+            };
+          }
+          cleanupEmptyRecord(selectedEntryDate);
+          await savePersistentState();
+          renderCurrentView();
+        };
+      });
+
+      document.getElementById('fetch-weather-btn').onclick = () => {
+        fetchLocalWeatherForDate(selectedEntryDate);
+      };
+
+      // Habits toggles
+      document.querySelectorAll('[data-toggle-habit]').forEach((chk) => {
+        chk.onchange = async () => {
+          const hid = chk.dataset.toggleHabit;
+          const rec = getOrCreateRecord(selectedEntryDate);
+          if (!rec.habits) rec.habits = {};
+          if (chk.checked) rec.habits[hid] = true;
+          else delete rec.habits[hid];
+          cleanupEmptyRecord(selectedEntryDate);
+          await savePersistentState();
+          renderCurrentView();
+        };
+      });
+
+      document.getElementById('quick-add-habit-btn').onclick = async () => {
+        const input = document.getElementById('quick-add-habit-input');
+        const name = input.value.trim();
+        if (!name) return;
+        const id = 'hab_' + Date.now();
+        appState.habits.push({ id, name, active: true });
+        await savePersistentState();
+        renderCurrentView();
+        showToast('Habit added');
+      };
+
+      // Auto-saving Notes
+      const notesArea = document.getElementById('daily-notes-textarea');
+      let noteTimer = null;
+      notesArea.oninput = () => {
+        const statusEl = document.getElementById('notes-save-status');
+        if (statusEl) statusEl.textContent = 'Saving...';
+        clearTimeout(noteTimer);
+        noteTimer = setTimeout(async () => {
+          const rec = getOrCreateRecord(selectedEntryDate);
+          rec.notes = notesArea.value;
+          cleanupEmptyRecord(selectedEntryDate);
+          await savePersistentState();
+          if (statusEl) statusEl.textContent = 'Saved';
+        }, 350);
+      };
+    }
+
+    // ----------------------------------------------------------------------------
+    // 11. SCREEN 4: STATISTICS, INSIGHTS & BREATHING STUDIO
+    // ----------------------------------------------------------------------------
+    function computeYearAnalytics(year) {
+      const prefix = `${year}-`;
+      const records = Object.values(appState.records).filter((r) => r.date.startsWith(prefix) && hasAnyRecordData(r));
+
+      const avg = (arr) => arr.length ? (arr.reduce((a, b) => a + b, 0) / arr.length) : null;
+
+      const moods = records.map((r) => r.mood).filter((v) => typeof v === 'number');
+      const anxieties = records.map((r) => r.anxiety).filter((v) => typeof v === 'number');
+      const qualities = records.map((r) => r.sleepQuality).filter((v) => typeof v === 'number');
+      const sleepMins = records.map((r) => r.sleep?.durationMinutes).filter((v) => typeof v === 'number' && v > 0);
+
+      // Habit completion percentages
+      const habitStats = appState.habits.filter((h) => h.active).map((h) => {
+        const completed = records.filter((r) => r.habits && r.habits[h.id]).length;
+        const pct = records.length ? Math.round((completed / records.length) * 100) : 0;
+        return { id: h.id, name: h.name, completed, pct };
+      });
+
+      // Weather distribution
+      const weatherCounts = {};
+      records.forEach((r) => {
+        const c = r.weather?.condition;
+        if (c) weatherCounts[c] = (weatherCounts[c] || 0) + 1;
+      });
+
+      // Monthly averages for trend visualization
+      const monthlySeries = MONTH_SHORT.map((label, mIdx) => {
+        const mPrefix = `${year}-${String(mIdx + 1).padStart(2, '0')}-`;
+        const mRecs = records.filter((r) => r.date.startsWith(mPrefix));
+        return {
+          label,
+          count: mRecs.length,
+          mood: avg(mRecs.map((r) => r.mood).filter((v) => typeof v === 'number')),
+          anxiety: avg(mRecs.map((r) => r.anxiety).filter((v) => typeof v === 'number')),
+          sleepQuality: avg(mRecs.map((r) => r.sleepQuality).filter((v) => typeof v === 'number')),
+          sleepHours: avg(mRecs.map((r) => r.sleep?.durationMinutes).filter((v) => typeof v === 'number' && v > 0).map((m) => m / 60))
+        };
+      });
+
+      return {
+        recordedDays: records.length,
+        avgMood: avg(moods),
+        avgAnxiety: avg(anxieties),
+        avgQuality: avg(qualities),
+        avgSleepMins: avg(sleepMins),
+        habitStats,
+        weatherCounts,
+        monthlySeries,
+        records
+      };
+    }
+
+    function generateResponsibleInsights(analytics) {
+      const observations = [];
+      const suggestions = [];
+      const recs = analytics.records;
+
+      // Sleep Quality vs Mood (requires n >= 5 paired observations)
+      const sqMoodPairs = recs.filter((r) => typeof r.sleepQuality === 'number' && typeof r.mood === 'number');
+      if (sqMoodPairs.length >= 5) {
+        const higherSleep = sqMoodPairs.filter((r) => r.sleepQuality >= 4);
+        const lowerSleep = sqMoodPairs.filter((r) => r.sleepQuality <= 2);
+        if (higherSleep.length >= 2 && lowerSleep.length >= 2) {
+          const avgHigh = higherSleep.reduce((s, r) => s + r.mood, 0) / higherSleep.length;
+          const avgLow = lowerSleep.reduce((s, r) => s + r.mood, 0) / lowerSleep.length;
+          if (Math.abs(avgHigh - avgLow) >= 0.4) {
+            observations.push(
+              `Observation (${sqMoodPairs.length} paired days): Mood ratings averaged ${avgHigh.toFixed(1)}/5 on days with higher sleep quality (4–5) compared to ${avgLow.toFixed(1)}/5 after restless nights (1–2). This shows a co-occurring pattern rather than a single cause.`
+            );
+          }
+        }
+      }
+
+      // Anxiety vs Sleep Duration
+      const anxSleepPairs = recs.filter((r) => typeof r.anxiety === 'number' && r.sleep?.durationMinutes > 0);
+      if (anxSleepPairs.length >= 5) {
+        const calmerDays = anxSleepPairs.filter((r) => r.anxiety <= 2);
+        const tenseDays = anxSleepPairs.filter((r) => r.anxiety >= 4);
+        if (calmerDays.length >= 2 && tenseDays.length >= 2) {
+          const calmHrs = (calmerDays.reduce((s, r) => s + r.sleep.durationMinutes, 0) / calmerDays.length) / 60;
+          const tenseHrs = (tenseDays.reduce((s, r) => s + r.sleep.durationMinutes, 0) / tenseDays.length) / 60;
+          observations.push(
+            `Observation (${anxSleepPairs.length} paired days): On lower-anxiety days (1–2), recorded sleep averaged ${calmHrs.toFixed(1)}h versus ${tenseHrs.toFixed(1)}h on higher-anxiety days (4–5).`
+          );
+        }
+      }
+
+      if (observations.length === 0) {
+        observations.push(
+          `Insufficient paired data so far (${analytics.recordedDays} days logged in ${activeYear}). Once at least 5 days include multiple trackers, gentle pattern comparisons will appear here without over-interpreting small samples.`
+        );
+      }
+
+      // Grounded, non-clinical wellbeing suggestions
+      if (analytics.avgAnxiety !== null && analytics.avgAnxiety >= 3.4) {
+        suggestions.push('Your recorded anxiety ratings have leaned slightly higher recently—setting aside 1–3 unhurried minutes in the Breathing & Reset space below or stepping outside for fresh air may offer a calm pause.');
+      }
+      if (analytics.avgSleepMins !== null && analytics.avgSleepMins < 390) {
+        suggestions.push('Recorded sleep durations have averaged under 6.5 hours—protecting a gentle wind-down window before bed could help support your evening routine.');
+      }
+      if (suggestions.length === 0) {
+        suggestions.push('Keep your daily logging light and pressure-free: even a single square or brief note captures the texture of your week.');
+        suggestions.push('Consider making unscheduled time for an enjoyable offline activity, a walk outdoors, or catching up with someone close to you.');
+      }
+
+      return { observations, suggestions };
+    }
+
+    function renderTrendSVG(monthlySeries) {
+      const w = 320;
+      const h = 130;
+      const padX = 18;
+      const padY = 16;
+      const plotW = w - padX * 2;
+      const plotH = h - padY * 2;
+
+      const buildLine = (key, maxVal, stroke) => {
+        const pts = [];
+        monthlySeries.forEach((m, idx) => {
+          const val = m[key];
+          if (typeof val === 'number') {
+            const x = padX + (idx / 11) * plotW;
+            const y = padY + plotH - (Math.min(maxVal, val) / maxVal) * plotH;
+            pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+          }
+        });
+        if (pts.length < 2) return '';
+        return `<polyline fill="none" stroke="${stroke}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="${pts.join(' ')}"/>`;
+      };
+
+      const dots = (key, maxVal, fill) => monthlySeries.map((m, idx) => {
+        const val = m[key];
+        if (typeof val !== 'number') return '';
+        const x = padX + (idx / 11) * plotW;
+        const y = padY + plotH - (Math.min(maxVal, val) / maxVal) * plotH;
+        return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" fill="${fill}"/>`;
+      }).join('');
+
+      return `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full h-auto block">
+          <line x1="${padX}" y1="${padY + plotH}" x2="${w - padX}" y2="${padY + plotH}" stroke="#E6DFD3" stroke-width="1"/>
+          <line x1="${padX}" y1="${padY + plotH / 2}" x2="${w - padX}" y2="${padY + plotH / 2}" stroke="#E6DFD3" stroke-dasharray="3 3" stroke-width="1"/>
+          ${buildLine('mood', 5, '#265439')}
+          ${buildLine('anxiety', 5, '#BD6D49')}
+          ${buildLine('sleepQuality', 5, '#8669BF')}
+          ${dots('mood', 5, '#265439')}
+          ${dots('anxiety', 5, '#BD6D49')}
+          ${dots('sleepQuality', 5, '#8669BF')}
+          ${MONTH_SHORT.map((lbl, idx) => {
+            const x = padX + (idx / 11) * plotW;
+            return `<text x="${x.toFixed(1)}" y="${h - 2}" text-anchor="middle" font-size="8" fill="#6E746F">${lbl[0]}</text>`;
+          }).join('')}
+        </svg>
+      `;
+    }
+
+    function renderInsightsView() {
+      const analytics = computeYearAnalytics(activeYear);
+      const { observations, suggestions } = generateResponsibleInsights(analytics);
+
+      const mA = analytics.monthlySeries[reflectionMonth];
+      const mPrefix = `${activeYear}-${String(reflectionMonth + 1).padStart(2, '0')}-`;
+      const mRecords = analytics.records.filter((r) => r.date.startsWith(mPrefix));
+
+      const topMonthHabits = appState.habits
+        .map((h) => ({
+          name: h.name,
+          count: mRecords.filter((r) => r.habits && r.habits[h.id]).length
+        }))
+        .filter((x) => x.count > 0)
+        .sort((a, b) => b.count - a.count)
+        .slice(0, 3);
+
+      return `
+        <div class="animate-fade space-y-5">
+          <header class="flex items-center justify-between pt-1">
+            <div>
+              <h1 class="font-serif text-3xl font-semibold text-forest">Insights & Reflection</h1>
+              <p class="text-xs text-muted mt-0.5">Quiet observations from your recorded days</p>
+            </div>
+            ${renderYearSelectorHTML()}
+          </header>
+
+          <!-- A. Yearly Summary Cards -->
+          <section class="grid grid-cols-2 gap-2.5">
+            <div class="journal-card p-3.5">
+              <span class="text-[11px] text-muted block">Recorded Days</span>
+              <strong class="font-serif text-2xl font-semibold text-forest">${analytics.recordedDays}</strong>
+            </div>
+            <div class="journal-card p-3.5">
+              <span class="text-[11px] text-muted block">Avg Sleep Duration</span>
+              <strong class="font-serif text-2xl font-semibold text-forest">${analytics.avgSleepMins ? formatDurationLabel(Math.round(analytics.avgSleepMins)) : '—'}</strong>
+            </div>
+            <div class="journal-card p-3.5">
+              <span class="text-[11px] text-muted block">Avg Mood / Quality</span>
+              <strong class="font-serif text-2xl font-semibold text-forest">
+                ${analytics.avgMood ? analytics.avgMood.toFixed(1) : '—'} · ${analytics.avgQuality ? analytics.avgQuality.toFixed(1) : '—'}
+              </strong>
+            </div>
+            <div class="journal-card p-3.5">
+              <span class="text-[11px] text-muted block">Avg Anxiety</span>
+              <strong class="font-serif text-2xl font-semibold text-forest">${analytics.avgAnxiety ? `${analytics.avgAnxiety.toFixed(1)} / 5` : '—'}</strong>
+            </div>
+          </section>
+
+          <!-- B. Yearly Trend Graph -->
+          <section class="journal-card p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h2 class="font-serif text-xl font-semibold text-forest">${activeYear} Monthly Trends</h2>
+            </div>
+            <div class="flex flex-wrap gap-3 text-[11px] text-muted">
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#265439]"></span>Mood</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#BD6D49]"></span>Anxiety</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#8669BF]"></span>Sleep Quality</span>
+            </div>
+            ${renderTrendSVG(analytics.monthlySeries)}
+          </section>
+
+          <!-- C & D. Pattern Analysis & Gentle Suggestions -->
+          <section class="journal-card p-4 space-y-3">
+            <h2 class="font-serif text-xl font-semibold text-forest">Patterns & Wellbeing Notes</h2>
+            <div class="space-y-2 text-xs text-ink leading-relaxed">
+              ${observations.map((o) => `<p class="p-3 rounded-xl bg-sand/60">${escapeHTML(o)}</p>`).join('')}
+              ${suggestions.map((s) => `<p class="p-3 rounded-xl bg-paper border border-divider text-muted">${escapeHTML(s)}</p>`).join('')}
+            </div>
+            <p class="text-[10px] text-muted">
+              These reflections are descriptive summaries of your personal notes and do not replace medical or professional care.
+            </p>
+          </section>
+
+          <!-- E. Monthly Reflection -->
+          <section class="journal-card p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-serif text-xl font-semibold text-forest">${MONTH_NAMES[reflectionMonth]} ${activeYear} — Reflection</h2>
+              <select id="reflection-month-select" class="text-xs bg-paper border border-divider rounded-xl px-2.5 py-1.5 text-forest">
+                ${MONTH_NAMES.map((m, idx) => `<option value="${idx}" ${idx === reflectionMonth ? 'selected' : ''}>${m}</option>`).join('')}
+              </select>
+            </div>
+            ${mRecords.length === 0 ? `
+              <p class="text-xs text-muted">No entries logged for ${MONTH_NAMES[reflectionMonth]} ${activeYear} yet.</p>
+            ` : `
+              <div class="text-xs space-y-1.5 text-ink">
+                <p>You recorded <strong>${mRecords.length}</strong> day${mRecords.length === 1 ? '' : 's'} in ${MONTH_NAMES[reflectionMonth]}.</p>
+                ${mA.mood ? `<p>Average mood: <strong>${mA.mood.toFixed(1)}/5</strong>${mA.anxiety ? ` · Average anxiety: <strong>${mA.anxiety.toFixed(1)}/5</strong>` : ''}.</p>` : ''}
+                ${mA.sleepHours ? `<p>Average recorded sleep: <strong>${mA.sleepHours.toFixed(1)} hours</strong>.</p>` : ''}
+                ${topMonthHabits.length ? `<p>Most consistent habits: <strong>${topMonthHabits.map((h) => `${escapeHTML(h.name)} (${h.count}d)`).join(', ')}</strong>.</p>` : ''}
+              </div>
+            `}
+          </section>
+
+          <!-- F. Annual Review -->
+          <section class="journal-card p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="font-serif text-xl font-semibold text-forest">Your ${activeYear} — A Year in Review</h2>
+                <p class="text-[11px] text-muted">Printable & exportable summary of your year</p>
+              </div>
+              <button type="button" id="print-review-btn" class="px-3 py-2 rounded-xl bg-sand text-forest text-xs font-medium no-print">
+                Print / PDF
+              </button>
+            </div>
+            <p class="text-xs text-ink leading-relaxed">
+              Across ${activeYear}, you captured <strong>${analytics.recordedDays}</strong> days in your journal, nurturing your tree to the <strong>${computeYearTreeState(activeYear).stageLabel}</strong> stage.
+            </p>
+          </section>
+
+          <!-- 8. BREATHING & RESET STUDIO (Inside Insights) -->
+          <section class="journal-card p-4 space-y-4 no-print">
+            <div>
+              <span class="text-[10px] uppercase tracking-wider font-semibold text-sage">Always Optional · Always Available</span>
+              <h2 class="font-serif text-2xl font-semibold text-forest">Breathing & Reset</h2>
+              <p class="text-xs text-muted mt-0.5">Choose a gentle rhythm whenever you want a quiet pause. Return to natural breathing at any moment.</p>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-breath-mode="box" class="breath-mode-btn py-2 px-2 rounded-xl text-xs font-medium bg-forest text-paper">Box (4-4-4-4)</button>
+              <button type="button" data-breath-mode="slow" class="breath-mode-btn py-2 px-2 rounded-xl text-xs font-medium bg-paper border border-divider text-ink">Slow (4-6)</button>
+              <button type="button" data-breath-mode="reset" class="breath-mode-btn py-2 px-2 rounded-xl text-xs font-medium bg-paper border border-divider text-ink">Quick Reset</button>
+            </div>
+
+            <div class="flex items-center justify-between text-xs">
+              <div class="flex gap-1.5">
+                <button type="button" data-breath-mins="1" class="breath-min-btn px-3 py-1.5 rounded-lg bg-sand text-forest font-medium">1 min</button>
+                <button type="button" data-breath-mins="3" class="breath-min-btn px-3 py-1.5 rounded-lg bg-paper border border-divider text-muted">3 min</button>
+                <button type="button" data-breath-mins="5" class="breath-min-btn px-3 py-1.5 rounded-lg bg-paper border border-divider text-muted">5 min</button>
+              </div>
+              <label class="inline-flex items-center gap-1.5 text-muted cursor-pointer">
+                <input type="checkbox" id="breath-chime-toggle" class="accent-[#1F3A2E]" />
+                <span>Soft chime</span>
+              </label>
+            </div>
+
+            <!-- Calming Expanding/Contracting Circle -->
+            <div class="py-6 flex flex-col items-center justify-center bg-paper rounded-2xl border border-divider">
+              <div class="relative w-40 h-40 flex items-center justify-center">
+                <div id="breath-circle" class="w-24 h-24 rounded-full bg-sage/25 border border-sage/50 transition-transform duration-1000 ease-in-out flex items-center justify-center">
+                  <span id="breath-phase-label" class="font-serif text-lg font-semibold text-forest text-center px-2">Ready</span>
+                </div>
+              </div>
+              <p id="breath-timer-label" class="text-xs text-muted mt-3">01:00</p>
+            </div>
+
+            <div class="flex gap-2">
+              <button type="button" id="breath-start-btn" class="flex-1 py-3 rounded-xl bg-forest text-paper text-xs font-medium">Begin</button>
+              <button type="button" id="breath-stop-btn" class="px-4 py-3 rounded-xl bg-sand text-forest text-xs font-medium">Stop</button>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    let breathInterval = null;
+    let breathMode = 'box';
+    let breathTotalSeconds = 60;
+
+    function playGentleChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(432, ctx.currentTime);
+        gain.gain.setValueAtTime(0.001, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.04, ctx.currentTime + 0.15);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.4);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 1.45);
+      } catch (_) {}
+    }
+
+    function stopBreathingSession() {
+      clearInterval(breathInterval);
+      breathInterval = null;
+      const circle = document.getElementById('breath-circle');
+      const phaseEl = document.getElementById('breath-phase-label');
+      const timerEl = document.getElementById('breath-timer-label');
+      if (circle) circle.style.transform = 'scale(1)';
+      if (phaseEl) phaseEl.textContent = 'Ready';
+      if (timerEl) {
+        const m = String(Math.floor(breathTotalSeconds / 60)).padStart(2, '0');
+        const s = String(breathTotalSeconds % 60).padStart(2, '0');
+        timerEl.textContent = `${m}:${s}`;
+      }
+    }
+
+    function bindInsightsEvents() {
+      bindYearSelectorEvents();
+      const refSelect = document.getElementById('reflection-month-select');
+      if (refSelect) {
+        refSelect.onchange = (e) => {
+          reflectionMonth = Number(e.target.value);
+          renderCurrentView();
+        };
+      }
+
+      const printBtn = document.getElementById('print-review-btn');
+      if (printBtn) printBtn.onclick = () => window.print();
+
+      document.querySelectorAll('.breath-mode-btn').forEach((btn) => {
+        btn.onclick = () => {
+          stopBreathingSession();
+          breathMode = btn.dataset.breathMode;
+          if (breathMode === 'reset') breathTotalSeconds = 60;
+          document.querySelectorAll('.breath-mode-btn').forEach((b) => {
+            const active = b.dataset.breathMode === breathMode;
+            b.className = `breath-mode-btn py-2 px-2 rounded-xl text-xs font-medium ${active ? 'bg-forest text-paper' : 'bg-paper border border-divider text-ink'}`;
+          });
+          stopBreathingSession();
+        };
+      });
+
+      document.querySelectorAll('.breath-min-btn').forEach((btn) => {
+        btn.onclick = () => {
+          stopBreathingSession();
+          breathTotalSeconds = Number(btn.dataset.breathMins) * 60;
+          document.querySelectorAll('.breath-min-btn').forEach((b) => {
+            const active = Number(b.dataset.breathMins) * 60 === breathTotalSeconds;
+            b.className = `breath-min-btn px-3 py-1.5 rounded-lg ${active ? 'bg-sand text-forest font-medium' : 'bg-paper border border-divider text-muted'}`;
+          });
+          stopBreathingSession();
+        };
+      });
+
+      const startBtn = document.getElementById('breath-start-btn');
+      const stopBtn = document.getElementById('breath-stop-btn');
+      if (stopBtn) stopBtn.onclick = stopBreathingSession;
+
+      if (startBtn) {
+        startBtn.onclick = () => {
+          stopBreathingSession();
+          let remaining = breathTotalSeconds;
+          let elapsed = 0;
+          let lastPhase = '';
+
+          const tick = () => {
+            const circle = document.getElementById('breath-circle');
+            const phaseEl = document.getElementById('breath-phase-label');
+            const timerEl = document.getElementById('breath-timer-label');
+            if (!circle || !phaseEl || !timerEl) {
+              stopBreathingSession();
+              return;
+            }
+
+            if (remaining <= 0) {
+              stopBreathingSession();
+              phaseEl.textContent = 'Complete';
+              return;
+            }
+
+            let phase = 'Breathe in';
+            let scale = 1.42;
+
+            if (breathMode === 'box') {
+              const step = elapsed % 16;
+              if (step < 4) { phase = 'Breathe in'; scale = 1.45; }
+              else if (step < 8) { phase = 'Rest gently'; scale = 1.45; }
+              else if (step < 12) { phase = 'Breathe out'; scale = 0.92; }
+              else { phase = 'Pause'; scale = 0.92; }
+            } else {
+              const step = elapsed % 10;
+              if (step < 4) { phase = 'Breathe in'; scale = 1.45; }
+              else { phase = 'Slow exhale'; scale = 0.92; }
+            }
+
+            if (phase !== lastPhase) {
+              lastPhase = phase;
+              if (document.getElementById('breath-chime-toggle')?.checked) playGentleChime();
+            }
+
+            circle.style.transform = `scale(${scale})`;
+            phaseEl.textContent = phase;
+            const mins = String(Math.floor(remaining / 60)).padStart(2, '0');
+            const secs = String(remaining % 60).padStart(2, '0');
+            timerEl.textContent = `${mins}:${secs}`;
+
+            remaining -= 1;
+            elapsed += 1;
+          };
+
+          tick();
+          breathInterval = setInterval(tick, 1000);
+        };
+      }
+    }
+
+    // ----------------------------------------------------------------------------
+    // 12. SCREEN 5: SETTINGS, PALETTE CUSTOMISATION, BACKUP & DEMO DATA
+    // ----------------------------------------------------------------------------
+    function renderSettingsView() {
+      const iconPreviewSrc = window.__BOTANICAL_ICONS__?.png180 || '';
+
+      const paletteOptionsHTML = Object.entries(PALETTE_PRESETS).map(([key, p]) => {
+        const selected = appState.settings.paletteKey === key;
+        return `
+          <button type="button" data-preset-palette="${key}" class="w-full p-3 rounded-xl border text-left flex items-center justify-between ${
+            selected ? 'border-forest bg-sand/70' : 'border-divider bg-paper'
+          }">
+            <div>
+              <p class="text-xs font-semibold text-forest">${p.name}</p>
+              <div class="flex gap-1.5 mt-1.5">
+                ${p.mood.map((c) => `<span class="w-4 h-4 rounded-sm" style="background:${c};"></span>`).join('')}
+                ${p.sleepDuration.slice(1, 5).map((c) => `<span class="w-4 h-4 rounded-sm" style="background:${c};"></span>`).join('')}
+              </div>
+            </div>
+            <span class="text-xs font-medium text-sage">${selected ? 'Active' : 'Select'}</span>
+          </button>
+        `;
+      }).join('');
+
+      const habitsManageHTML = appState.habits.map((h) => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-paper border border-divider">
+          <input type="text" data-rename-habit="${h.id}" value="${escapeHTML(h.name)}"
+            class="flex-1 bg-transparent text-ink px-1 focus:outline-none" />
+          <button type="button" data-archive-habit="${h.id}" class="text-xs px-2.5 py-1.5 rounded-lg bg-sand text-muted hover:text-forest">
+            ${h.active ? 'Hide' : 'Restore'}
+          </button>
+        </div>
+      `).join('');
+
+      return `
+        <div class="animate-fade space-y-5">
+          <header class="pt-1">
+            <h1 class="font-serif text-3xl font-semibold text-forest">Settings</h1>
+            <p class="text-xs text-muted mt-0.5">Personalise palettes, habits, privacy, and backups</p>
+          </header>
+
+          <!-- Home Screen Icon Preview -->
+          <section class="journal-card p-4 flex items-center gap-4">
+            <img src="${iconPreviewSrc}" alt="Home Screen Icon Preview" class="w-16 h-16 rounded-[14px] border border-divider shadow-xs shrink-0" />
+            <div class="text-xs leading-relaxed">
+              <h2 class="font-serif text-lg font-semibold text-forest">iPhone Home Screen Icon</h2>
+              <p class="text-muted mt-0.5">Open in Safari, tap <strong>Share</strong>, then tap <strong>Add to Home Screen</strong> to install with this botanical emblem.</p>
+            </div>
+          </section>
+
+          <!-- Tracker Colour Palettes -->
+          <section class="journal-card p-4 space-y-3">
+            <h2 class="font-serif text-xl font-semibold text-forest">Tracker Colour Palettes</h2>
+            <div class="space-y-2">
+              ${paletteOptionsHTML}
+            </div>
+          </section>
+
+          <!-- Manage Daily Habits -->
+          <section class="journal-card p-4 space-y-3">
+            <div>
+              <h2 class="font-serif text-xl font-semibold text-forest">Daily Habits</h2>
+              <p class="text-[11px] text-muted">Rename or hide habits anytime—past journal entries remain intact.</p>
+            </div>
+            <div class="space-y-2">
+              ${habitsManageHTML}
+            </div>
+            <div class="flex gap-2">
+              <input type="text" id="settings-new-habit" placeholder="New habit name..."
+                class="flex-1 rounded-xl border border-divider bg-paper px-3 py-2 text-ink" />
+              <button type="button" id="settings-add-habit-btn" class="px-4 py-2 rounded-xl bg-forest text-paper text-xs font-medium">
+                Add
+              </button>
+            </div>
+          </section>
+
+          <!-- Display & Privacy Lock -->
+          <section class="journal-card p-4 space-y-3">
+            <h2 class="font-serif text-xl font-semibold text-forest">Appearance & Privacy</h2>
+            <label class="flex items-center justify-between text-xs p-2.5 rounded-xl bg-paper border border-divider cursor-pointer">
+              <span class="font-medium text-ink">Larger reading text</span>
+              <input type="checkbox" id="toggle-large-text" ${appState.settings.largeText ? 'checked' : ''} class="w-5 h-5 accent-[#1F3A2E]" />
+            </label>
+            <div class="flex items-center justify-between p-2.5 rounded-xl bg-paper border border-divider text-xs">
+              <div>
+                <p class="font-medium text-ink">4-Digit Passcode Lock</p>
+                <p class="text-[11px] text-muted">${appState.settings.pinCode ? 'Enabled on app launch' : 'Optional local lock'}</p>
+              </div>
+              <button type="button" id="configure-pin-btn" class="px-3 py-1.5 rounded-lg bg-sand text-forest font-medium">
+                ${appState.settings.pinCode ? 'Remove PIN' : 'Set PIN'}
+              </button>
+            </div>
+          </section>
+
+          <!-- Backup, Export & Sample Data -->
+          <section class="journal-card p-4 space-y-3">
+            <div>
+              <h2 class="font-serif text-xl font-semibold text-forest">Data & Backup</h2>
+              <p class="text-[11px] text-muted">100% stored locally on your device. No accounts, no tracking, no cloud uploads.</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="export-json-btn" class="py-2.5 px-3 rounded-xl bg-forest text-paper text-xs font-medium">
+                Export Backup (.json)
+              </button>
+              <label class="py-2.5 px-3 rounded-xl bg-sand text-forest text-xs font-medium text-center cursor-pointer">
+                Import Backup
+                <input type="file" id="import-json-input" accept=".json,application/json" class="hidden" />
+              </label>
+            </div>
+            <div class="pt-2 border-t border-divider flex items-center justify-between gap-2 text-xs">
+              <button type="button" id="load-demo-btn" class="text-sage underline">Load removable sample data</button>
+              <button type="button" id="clear-demo-btn" class="text-muted underline">Clear sample entries</button>
+            </div>
+          </section>
+
+          <footer class="text-center text-[11px] text-muted pb-4">
+            Digital Bullet Journal PWA · Multi-Year Edition · Private & Offline-First
+          </footer>
+        </div>
+      `;
+    }
+
+    function bindSettingsEvents() {
+      document.querySelectorAll('[data-preset-palette]').forEach((btn) => {
+        btn.onclick = async () => {
+          appState.settings.paletteKey = btn.dataset.presetPalette;
+          appState.settings.customColors = {};
+          await savePersistentState();
+          renderCurrentView();
+          showToast('Colour palette updated');
+        };
+      });
+
+      document.querySelectorAll('[data-rename-habit]').forEach((input) => {
+        input.onchange = async () => {
+          const hid = input.dataset.renameHabit;
+          const h = appState.habits.find((x) => x.id === hid);
+          if (h && input.value.trim()) {
+            h.name = input.value.trim();
+            await savePersistentState();
+            showToast('Habit renamed');
+          }
+        };
+      });
+
+      document.querySelectorAll('[data-archive-habit]').forEach((btn) => {
+        btn.onclick = async () => {
+          const hid = btn.dataset.archiveHabit;
+          const h = appState.habits.find((x) => x.id === hid);
+          if (h) {
+            h.active = !h.active;
+            await savePersistentState();
+            renderCurrentView();
+          }
+        };
+      });
+
+      document.getElementById('settings-add-habit-btn').onclick = async () => {
+        const inp = document.getElementById('settings-new-habit');
+        if (!inp.value.trim()) return;
+        appState.habits.push({ id: 'hab_' + Date.now(), name: inp.value.trim(), active: true });
+        await savePersistentState();
+        renderCurrentView();
+        showToast('Habit added');
+      };
+
+      document.getElementById('toggle-large-text').onchange = async (e) => {
+        appState.settings.largeText = e.target.checked;
+        document.body.classList.toggle('large-text', e.target.checked);
+        await savePersistentState();
+      };
+
+      document.getElementById('configure-pin-btn').onclick = async () => {
+        if (appState.settings.pinCode) {
+          appState.settings.pinCode = null;
+          await savePersistentState();
+          renderCurrentView();
+          showToast('Passcode removed');
+        } else {
+          pinMode = 'set';
+          pinBuffer = '';
+          document.getElementById('pin-lock-title').textContent = 'Create Passcode';
+          document.getElementById('pin-lock-subtitle').textContent = 'Choose a 4-digit PIN';
+          updatePinDots();
+          document.getElementById('pin-lock-overlay').classList.remove('hidden');
+        }
+      };
+
+      document.getElementById('export-json-btn').onclick = () => {
+        const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `bullet-journal-backup-${activeYear}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Journal backup exported');
+      };
+
+      document.getElementById('import-json-input').onchange = (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async (ev) => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (!parsed || typeof parsed !== 'object' || !parsed.records) {
+              throw new Error('Invalid backup format');
+            }
+            const def = createDefaultState();
+            appState = {
+              ...def,
+              ...parsed,
+              settings: { ...def.settings, ...(parsed.settings || {}) }
+            };
+            await savePersistentState();
+            renderCurrentView();
+            showToast('Backup restored');
+          } catch (_) {
+            showToast('Could not read backup file');
+          }
+        };
+        reader.readAsText(file);
+      };
+
+      // Clearly flagged sample entries (isSample: true) so real entries are never mixed or lost
+      document.getElementById('load-demo-btn').onclick = async () => {
+        const weatherKeys = ['sunny', 'partlyCloudy', 'cloudy', 'rain'];
+        const activeHabits = appState.habits.filter((h) => h.active);
+        for (let m = 0; m < 12; m++) {
+          for (let d = 1; d <= 18; d += 2) {
+            const dk = formatDateKey(activeYear, m, d);
+            if (appState.records[dk] && !appState.records[dk].isSample) continue;
+            const mins = 390 + ((m * 17 + d * 23) % 150);
+            const hObj = {};
+            activeHabits.forEach((h, idx) => {
+              if ((d + idx) % 2 === 0) hObj[h.id] = true;
+            });
+            appState.records[dk] = {
+              date: dk,
+              isSample: true,
+              sleep: { bedtime: '23:00', wakeup: '07:15', durationMinutes: mins },
+              mood: ((m + d) % 4) + 2,
+              anxiety: ((m + d) % 3) + 1,
+              sleepQuality: ((m + d) % 4) + 2,
+              weather: { condition: weatherKeys[(m + d) % weatherKeys.length], tempC: 14 + (m % 8), source: 'manual' },
+              habits: hObj,
+              notes: 'Sample journal entry (removable anytime in Settings).'
+            };
+          }
+        }
+        await savePersistentState();
+        renderCurrentView();
+        showToast(`Sample entries loaded for ${activeYear}`);
+      };
+
+      document.getElementById('clear-demo-btn').onclick = async () => {
+        Object.keys(appState.records).forEach((dk) => {
+          if (appState.records[dk]?.isSample) {
+            delete appState.records[dk];
+          }
+        });
+        await savePersistentState();
+        renderCurrentView();
+        showToast('Sample entries removed');
+      };
+    }
+
+    // ----------------------------------------------------------------------------
+    // 13. PASSCODE KEYPAD HANDLER
+    // ----------------------------------------------------------------------------
+    let pinMode = 'unlock';
+    let pinBuffer = '';
+
+    function updatePinDots() {
+      const dots = document.querySelectorAll('#pin-dots span');
+      dots.forEach((dot, idx) => {
+        if (idx < pinBuffer.length) {
+          dot.classList.remove('bg-transparent');
+          dot.classList.add('bg-forest');
+        } else {
+          dot.classList.add('bg-transparent');
+          dot.classList.remove('bg-forest');
+        }
+      });
+    }
+
+    function initPinKeypad() {
+      document.querySelectorAll('.pin-key').forEach((btn) => {
+        btn.onclick = async () => {
+          if (pinBuffer.length >= 4) return;
+          pinBuffer += btn.dataset.pin;
+          updatePinDots();
+          document.getElementById('pin-error').textContent = '';
+
+          if (pinBuffer.length === 4) {
+            if (pinMode === 'set') {
+              appState.settings.pinCode = pinBuffer;
+              await savePersistentState();
+              document.getElementById('pin-lock-overlay').classList.add('hidden');
+              renderCurrentView();
+              showToast('Passcode set');
+            } else if (pinBuffer === appState.settings.pinCode) {
+              document.getElementById('pin-lock-overlay').classList.add('hidden');
+            } else {
+              document.getElementById('pin-error').textContent = 'Incorrect passcode';
+              pinBuffer = '';
+              updatePinDots();
+            }
+          }
+        };
+      });
+
+      document.getElementById('pin-del').onclick = () => {
+        pinBuffer = pinBuffer.slice(0, -1);
+        updatePinDots();
+      };
+    }
+
+    // ----------------------------------------------------------------------------
+    // 14. MAIN VIEW DISPATCHER
+    // ----------------------------------------------------------------------------
+    function renderCurrentView() {
+      const main = document.getElementById('main-content');
+      if (!main) return;
+      if (currentTab !== 'insights' && breathInterval) stopBreathingSession();
+
+      if (currentTab === 'year') {
+        main.innerHTML = renderYearOverview();
+        bindYearOverviewEvents();
+      } else if (currentTab === 'trackers') {
+        main.innerHTML = renderTrackerCalendarsView();
+        bindTrackerCalendarsEvents();
+      } else if (currentTab === 'entry') {
+        main.innerHTML = renderDailyEntryView();
+        bindDailyEntryEvents();
+      } else if (currentTab === 'insights') {
+        main.innerHTML = renderInsightsView();
+        bindInsightsEvents();
+      } else if (currentTab === 'settings') {
+        main.innerHTML = renderSettingsView();
+        bindSettingsEvents();
+      }
+    }
+
+    // ----------------------------------------------------------------------------
+    // 15. INITIALIZE APPLICATION ON LOAD (With iPhone Safari Gestures & Install Tip)
+    // ----------------------------------------------------------------------------
+    function initIPhoneEnhancements() {
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const isStandalone = window.navigator.standalone === true ||
+        window.matchMedia('(display-mode: standalone)').matches;
+
+      // Show gentle one-time iPhone Safari "Add to Home Screen" banner when opened in Safari
+      const banner = document.getElementById('ios-install-banner');
+      const bannerIcon = document.getElementById('ios-banner-icon');
+      const dismissBtn = document.getElementById('dismiss-ios-banner');
+      if (isIOS && !isStandalone && banner && !localStorage.getItem('bujo_ios_banner_dismissed')) {
+        if (bannerIcon && window.__BOTANICAL_ICONS__?.png180) {
+          bannerIcon.src = window.__BOTANICAL_ICONS__.png180;
+        }
+        banner.classList.remove('hidden');
+      }
+      if (dismissBtn && banner) {
+        dismissBtn.onclick = () => {
+          banner.classList.add('hidden');
+          localStorage.setItem('bujo_ios_banner_dismissed', '1');
+        };
+      }
+
+      // Subtle tactile feedback on iOS when tapping primary buttons & squares
+      document.addEventListener('click', (e) => {
+        const target = e.target.closest('button, [data-date-square]');
+        if (target && navigator.vibrate) {
+          try { navigator.vibrate(6); } catch (_) {}
+        }
+      }, { passive: true });
+
+      // Edge swipe-right gesture on Daily Entry screen to return smoothly to Trackers
+      let touchStartX = 0;
+      let touchStartY = 0;
+      document.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        }
+      }, { passive: true });
+
+      document.addEventListener('touchend', (e) => {
+        if (currentTab !== 'entry' || e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = Math.abs(e.changedTouches[0].clientY - touchStartY);
+        if (touchStartX < 36 && dx > 75 && dy < 50) {
+          navigateTo('trackers');
+        }
+      }, { passive: true });
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      await loadPersistentState();
+      initPinKeypad();
+      initIPhoneEnhancements();
+
+      if (appState.settings.pinCode) {
+        pinMode = 'unlock';
+        pinBuffer = '';
+        updatePinDots();
+        document.getElementById('pin-lock-overlay').classList.remove('hidden');
+      }
+
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        btn.onclick = () => navigateTo(btn.dataset.tab);
+      });
+
+      document.getElementById('close-preview-btn').onclick = closeDayPreview;
+      document.getElementById('day-preview-backdrop').onclick = (e) => {
+        if (e.target.id === 'day-preview-backdrop') closeDayPreview();
+      };
+      document.getElementById('preview-open-entry-btn').onclick = () => {
+        closeDayPreview();
+        navigateTo('entry', { entryDate: selectedEntryDate });
+      };
+
+      updateBottomNavUI();
+      renderCurrentView();
+    });
+  </script>
+</body>
+</html>
